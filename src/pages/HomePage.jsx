@@ -9,8 +9,13 @@ import { matchScenario, runModel } from "../data/model";
 
 // In dev, src/setupProxy.js forwards this to http://82.112.234.108:3005
 const API_URL = "/api/dashboard/calculate";
-// Backend GDP scenario ids. NOTE: the API currently rejects 1 ("Invalid data version or GDP scenario").
-const GDP_SCENARIO_ID = { medium: 1, high: 2 };
+// ---- Backend settings (from the API developer) ----
+// Valid gdpScenarioId values: 2, 3, 4. 2 = high growth (matches the sample response).
+// CHECK WITH DEVELOPER: medium growth is assumed to be 3.
+const GDP_SCENARIO_ID = { medium: 3, high: 2 };
+// Valid presets: least, bau, aggressive, heroic. Frontend scenario keys -> backend names.
+const PRESET_NAME = { s1: "least", bau: "bau", s3: "aggressive", s4: "heroic" };
+const DATA_VERSION_ID = 1;
 const DEBOUNCE_MS = 300;
 const TIMEOUT_MS = 20000;
 const BAU_LEVELS = levelsFor("bau");
@@ -18,10 +23,16 @@ const BAU_LEVELS = levelsFor("bau");
 const isDesktop = () => typeof window !== "undefined" && window.innerWidth >= 1024;
 
 // Request body the backend expects. Lever 57 is rejected by the API, so it is not sent.
+// preset = starting point; selections override it. A custom mix starts from "bau" with all levers sent.
 const buildBody = (levels, gdpCase) => {
   const selections = { ...levels };
   delete selections[57];
-  return { selections, gdpScenarioId: GDP_SCENARIO_ID[gdpCase], preset: matchScenario(levels) || "custom" };
+  return {
+    preset: PRESET_NAME[matchScenario(levels)] || "bau",
+    gdpScenarioId: GDP_SCENARIO_ID[gdpCase],
+    dataVersionId: DATA_VERSION_ID,
+    selections
+  };
 };
 
 // Put the API's yearly rows into the shape the charts use. Fields the API doesn't send stay local.
