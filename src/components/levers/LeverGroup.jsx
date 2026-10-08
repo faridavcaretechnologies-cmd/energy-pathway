@@ -3,7 +3,7 @@ import LeverItem from "./LeverItem";
 import { ChevronIcon } from "../common/Icons";
 import { formatNumber } from "../../utils/format";
 const LeverGroup = ({ group, levels, isOpen, onToggle, onChange }) => {
-  const [openLever, setOpenLever] = useState(group.levers[0].id);
+  const [openLever, setOpenLever] = useState(null);
   const changed = group.levers.filter((lever) => levels[lever.id] !== lever.levels.bau).length;
   const average = group.levers.reduce((total, lever) => total + levels[lever.id], 0) / group.levers.length;
   return (

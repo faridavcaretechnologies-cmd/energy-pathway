@@ -489,6 +489,7 @@ export const leverGroups = [
       {
         id: 57,
         name: "Grid reliability",
+        note: "Not supported by the calculation API yet",
         levels: {
           s1: 1,
           bau: 2,
