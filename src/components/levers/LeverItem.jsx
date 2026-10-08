@@ -15,16 +15,20 @@ const LeverItem = ({ lever, level, color, isOpen, onToggle, onChange }) => {
         <div className="px-[10px] pb-[10px]">
           <div className="flex gap-[4px]">
             {lever.desc.map((_, index) => (
-              <button key={index} type="button" onClick={() => onChange(lever.id, index + 1)} className={`level_button ${level === index + 1 ? "level_button_active" : ""}`} title={lever.desc[index] || undefined} aria-label={`${lever.name}, level ${index + 1}`}>
+              <button key={index} type="button" onClick={() => onChange(lever.id, index + 1)} className={`level_button ${level === index + 1 ? "level_button_active" : ""}`} aria-label={`${lever.name}, level ${index + 1}`}>
                 {index + 1}
                 {lever.levels.bau === index + 1 && <span className="level_base_dot" title="BAU level" />}
               </button>
             ))}
           </div>
-          <p className="level_description level_description_active mt-[8px]">
-            <span className="level_number">{level}</span>
-            <span className={lever.desc[level - 1] ? "" : "italic text-[#8C99A3]"}>{lever.desc[level - 1] || "No description in the model"}</span>
-          </p>
+          <ul className="mt-[8px] space-y-[6px]">
+            {lever.desc.map((text, index) => (
+              <li key={index} className={`level_description ${level === index + 1 ? "level_description_active" : ""}`}>
+                <span className="level_number">{index + 1}</span>
+                <span className={text ? "" : "italic text-[#8C99A3]"}>{text || "No description in the model"}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </div>

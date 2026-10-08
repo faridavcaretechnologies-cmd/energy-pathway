@@ -3,7 +3,7 @@ import LeverGroup from "../levers/LeverGroup";
 import { leverGroups } from "../../data/levers";
 import { SCENARIOS } from "../../data/baseData";
 const Sidebar = ({ isOpen, levels, gdpCase, scenarioKey, changedCount, onLeverChange, onGdpChange, onScenarioChange, onClose }) => {
-  const [openGroup, setOpenGroup] = useState(null);
+  const [openGroup, setOpenGroup] = useState(leverGroups[0].group);
   return (
     <>
       {isOpen && <div className="overlay" onClick={onClose} />}

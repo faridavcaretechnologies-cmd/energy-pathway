@@ -163,7 +163,7 @@ const HomePage = () => {
     <div className="min-h-screen">
       <Header activeTab={activeTab} onTabChange={handleTabChange} onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} onReset={() => setLevels(levelsFor("bau"))} changedCount={changedCount} />
       <Sidebar isOpen={sidebarOpen} levels={levels} gdpCase={gdpCase} scenarioKey={scenarioKey} changedCount={changedCount} onLeverChange={(id, level) => setLevels((current) => ({ ...current, [id]: level }))} onGdpChange={setGdpCase} onScenarioChange={(key) => setLevels(levelsFor(key))} onClose={() => setSidebarOpen(false)} />
-      <main className={`main_content ${sidebarOpen ? "lg:pl-[320px]" : ""}`}>
+      <main className={`main_content ${sidebarOpen ? "lg:pl-[360px]" : ""}`}>
         <ApiStatus status={status} error={error} />
         <div className={`transition-opacity ${status === "loading" ? "opacity-60" : ""}`}>
           {activeTab === "demand" && <DemandTab result={result} levels={levels} />}
