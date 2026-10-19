@@ -9,8 +9,8 @@ import { matchScenario, runModel } from "../data/model";
 
 // In dev, src/setupProxy.js forwards this to http://82.112.234.108:3005
 const API_URL = "/api/energy-demand";
-// GDP scenarios: 1 = high growth, 2 = medium growth
-const GDP_SCENARIO_ID = { high: 1, medium: 2 };
+// GDP scenarios: 1 = medium growth, 2 = high growth
+const GDP_SCENARIO_ID = { medium: 1, high: 2 };
 const SCENARIO_LEVEL_NUM = { s1: 1, bau: 2, s3: 3, s4: 4 };
 const DEBOUNCE_MS = 300;
 const TIMEOUT_MS = 20000;
