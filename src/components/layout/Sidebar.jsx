@@ -32,7 +32,6 @@ const Sidebar = ({ isOpen, levels, gdpCase, scenarioKey, changedCount, onLeverCh
           </div>
           <p className="mt-[8px] text-[12px] leading-[1.45] text-[#5F6F7A]">{scenarioKey ? SCENARIOS[scenarioKey].desc : "Custom pathway: a mix of lever levels you set."}</p>
         </div>
-        <p className="px-[16px] pb-[6px] pt-[14px] text-[12px] font-semibold text-[#5F6F7A]">{changedCount} {changedCount === 1 ? "lever" : "levers"} changed from BAU</p>
         {leverGroups.map((group) => (
           <LeverGroup key={group.group} group={group} levels={levels} isOpen={openGroup === group.group} onToggle={() => setOpenGroup(openGroup === group.group ? null : group.group)} onChange={onLeverChange} />
         ))}

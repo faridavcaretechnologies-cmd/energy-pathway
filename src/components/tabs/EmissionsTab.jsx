@@ -10,7 +10,7 @@ import { axisProps, chartMargin, gridProps, legendProps } from "../common/chartT
 import { BASE, SCENARIOS, YEARS } from "../../data/baseData";
 import { allLevers, levelsFor } from "../../data/levers";
 import { colors } from "../../data/colors";
-import { cookingFor, integrate, runCosts, runModel } from "../../data/model";
+import { cookingFor, integrate, runModel } from "../../data/model";
 import { formatNumber, formatSigned } from "../../utils/format";
 const LAST = YEARS.length - 1;
 const SimpleLines = ({ rows, lines, unit, digits = 1, dual }) => (
@@ -35,9 +35,6 @@ const EmissionsTab = ({ result, bau, levels, gdpCase, scenarioKey }) => {
   const cooking = cookingFor(levels);
   const cookingBau = cookingFor(levelsFor("bau"));
   const avoided = integrate(bau.emissions) - integrate(result.emissions);
-  const cost = runCosts(levels, gdpCase);
-  const costBau = runCosts(levelsFor("bau"), gdpCase);
-  const costDiff = cost.total - costBau.total;
   const effects = useMemo(() => {
     const base = levelsFor("bau");
     return allLevers
@@ -117,21 +114,6 @@ const EmissionsTab = ({ result, bau, levels, gdpCase, scenarioKey }) => {
         <ChartCard title="Emissions per person" subtitle={`${label} pathway`} unit="tCO₂e / person">
           <SimpleLines rows={rows} unit="t" digits={2} lines={[{ key: "emissionsPerPerson", name: "Per person", color: colors.red, width: 2.5 }]} />
         </ChartCard>
-        <section className="card card_wide">
-          <div className="card_header">
-            <div>
-              <h2 className="card_title">Cost summary</h2>
-              <p className="card_subtitle">Incremental cost to 2050 and cost as a share of GDP <span className="warning_tag">Placeholder: model's cost sheet under repair</span></p>
-            </div>
-            <span className="card_unit">₹ billion</span>
-          </div>
-          <div className="cost_grid">
-            <div className="cost_cell"><p className="stat_label">Total incremental cost, 2015–50</p><p className="cost_value">₹{formatNumber(cost.total)}<small> bn</small></p></div>
-            <div className="cost_cell"><p className="stat_label">Cost as share of GDP</p><p className="cost_value">{formatNumber(cost.gdpShare, 2)}<small> %</small></p></div>
-            <div className="cost_cell"><p className="stat_label">Difference from BAU</p><p className="cost_value">{costDiff >= 0 ? "+₹" : "−₹"}{formatNumber(Math.abs(costDiff))}<small> bn</small></p></div>
-            <div className="cost_cell"><p className="stat_label">Biggest cost category</p><p className="cost_value">{Object.entries(cost.categories).sort((a, b) => b[1] - a[1])[0][0]}</p></div>
-          </div>
-        </section>
       </div>
     </>
   );

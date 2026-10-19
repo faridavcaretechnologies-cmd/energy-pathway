@@ -8,64 +8,112 @@ import { allLevers, levelsFor } from "../data/levers";
 import { matchScenario, runModel } from "../data/model";
 
 // In dev, src/setupProxy.js forwards this to http://82.112.234.108:3005
-const API_URL = "/api/dashboard/calculate";
-// ---- Backend settings (from the API developer) ----
-// Valid gdpScenarioId values: 2, 3, 4. 2 = medium growth, 3 = high growth.
-const GDP_SCENARIO_ID = { medium: 2, high: 3 };
-// Valid presets: least, bau, aggressive, heroic. Frontend scenario keys -> backend names.
-const PRESET_NAME = { s1: "least", bau: "bau", s3: "aggressive", s4: "heroic" };
-const DATA_VERSION_ID = 1;
+const API_URL = "/api/energy-demand";
+// GDP scenarios: 1 = high growth, 2 = medium growth
+const GDP_SCENARIO_ID = { high: 1, medium: 2 };
+const SCENARIO_LEVEL_NUM = { s1: 1, bau: 2, s3: 3, s4: 4 };
 const DEBOUNCE_MS = 300;
 const TIMEOUT_MS = 20000;
 const BAU_LEVELS = levelsFor("bau");
 
 const isDesktop = () => typeof window !== "undefined" && window.innerWidth >= 1024;
 
-// Request body the backend expects. Lever 57 is rejected by the API, so it is not sent.
-// preset = starting point; selections override it. A custom mix starts from "bau" with all levers sent.
+// Request body matching http://82.112.234.108:3005/api/energy-demand
 const buildBody = (levels, gdpCase) => {
-  const selections = { ...levels };
-  delete selections[57];
+  const scenarioKey = matchScenario(levels);
+  const scenarioLevel = SCENARIO_LEVEL_NUM[scenarioKey] || 4;
   return {
-    preset: PRESET_NAME[matchScenario(levels)] || "bau",
-    gdpScenarioId: GDP_SCENARIO_ID[gdpCase],
-    dataVersionId: DATA_VERSION_ID,
-    selections
+    scenario: GDP_SCENARIO_ID[gdpCase] || 2,
+    level: scenarioLevel,
+    levels: {
+      passengerDemand: levels[34] ?? 2,
+      passengerMode: levels[35] ?? 2,
+      publicPrivate: levels[36] ?? 2,
+      fuelShare: levels[37] ?? 2,
+      freightDemand: levels[39] ?? 2,
+      freightMode: levels[40] ?? 2,
+      agricultureDemand: levels[51] ?? 2,
+      agricultureFuelMix: levels[52] ?? 2,
+      residentialUrbanPlanning: levels[41] ?? 2,
+      commercialSmartShare: levels[44] ?? 2,
+      commercialEfficiency: levels[45] ?? 2,
+      solarWaterHeater: levels[19] ?? 2,
+      industryEfficiency: levels[46] ?? 2,
+      industryCementFuel: levels[47] ?? 1,
+      industrySteelFuel: levels[48] ?? 1,
+      cookingFuelMix: levels[49] ?? 2,
+      temperatureRise: levels[50] ?? 1
+    }
   };
 };
 
 // Put the API's yearly rows into the shape the charts use. Fields the API doesn't send stay local.
 const applyApi = (local, api) => {
-  const rows = api && api.series;
+  if (!api) return local;
+  const rows = Array.isArray(api.data) ? api.data : (api.series || (api.data && api.data.series) || null);
   if (!rows || rows.length !== local.demandTotal.length) return local;
+
   const col = (fn) => rows.map(fn);
-  const supply = {
-    coal: col((r) => r.supply.Coal),
-    oil: col((r) => r.supply.Oil),
-    gas: col((r) => r.supply.Gas),
-    bio: col((r) => r.supply.Bioenergy),
-    clean: col((r) => r.supply.Clean)
+
+  // Read sectors from API response rows:
+  const demand = {
+    Industry: col((r) => r.industry ?? r.Industry ?? local.demand.Industry[0]),
+    Transport: col((r) => r.transport ?? r.Transport ?? local.demand.Transport[0]),
+    Buildings: col((r) => r.buildings ?? r.Buildings ?? local.demand.Buildings[0]),
+    Agriculture: col((r) => r.agriculture ?? r["Pumps & Tractors"] ?? local.demand.Agriculture[0]),
+    Cooking: col((r) => r.cooking ?? r.Cooking ?? local.demand.Cooking[0])
   };
-  const supplyTotal = rows.map((_, i) => supply.coal[i] + supply.oil[i] + supply.gas[i] + supply.bio[i] + supply.clean[i]);
-  const emissions = col((r) => r.emissionsMtCO2e);
+
+  const demandTotal = rows.map((_, i) =>
+    demand.Industry[i] + demand.Transport[i] + demand.Buildings[i] + demand.Agriculture[i] + demand.Cooking[i]
+  );
+
+  const supply = rows[0]?.supply ? {
+    coal: col((r) => r.supply.Coal || 0),
+    oil: col((r) => r.supply.Oil || 0),
+    gas: col((r) => r.supply.Gas || 0),
+    bio: col((r) => r.supply.Bioenergy || 0),
+    clean: col((r) => r.supply.Clean || 0)
+  } : local.supply;
+
+  const supplyTotal = rows[0]?.supply
+    ? rows.map((_, i) => supply.coal[i] + supply.oil[i] + supply.gas[i] + supply.bio[i] + supply.clean[i])
+    : local.supplyTotal;
+
+  const emissions = rows[0]?.emissionsMtCO2e != null
+    ? col((r) => r.emissionsMtCO2e)
+    : local.emissions;
+
+  const electricity = rows[0]?.electricity ? {
+    Industry: col((r) => r.electricity.Industry || 0),
+    Residential: col((r) => r.electricity.Residential || 0),
+    Commercial: col((r) => r.electricity.Commercial || 0),
+    Agriculture: col((r) => r.electricity.Agriculture || 0),
+    Others: col((r) => (r.electricity.Transport || 0) + (r.electricity.Cooking || 0) + (r.electricity.Telecom || 0))
+  } : {
+    Industry: col((r, i) => (r.industryBreakdown?.bySubsector?.cement || 0) * 0.2 + (r.industryBreakdown?.bySubsector?.aluminium || 0) * 0.8 || local.electricity.Industry[i]),
+    Residential: col((r, i) => r.buildingsBreakdown?.residentialLightingAppliances || local.electricity.Residential[i]),
+    Commercial: col((r, i) => r.buildingsBreakdown?.commercialLightingAppliances || local.electricity.Commercial[i]),
+    Agriculture: col((r, i) => r.agricultureBreakdown?.electricPumps || local.electricity.Agriculture[i]),
+    Others: local.electricity.Others
+  };
+
+  const electricityTotal = rows.map((_, i) =>
+    electricity.Industry[i] + electricity.Residential[i] + electricity.Commercial[i] + electricity.Agriculture[i] + electricity.Others[i]
+  );
+
   return {
     ...local,
-    demand: Object.fromEntries(Object.keys(rows[0].demand).map((k) => [k, col((r) => r.demand[k])])),
-    demandTotal: col((r) => r.demandTotal),
-    electricity: {
-      Industry: col((r) => r.electricity.Industry),
-      Residential: col((r) => r.electricity.Residential),
-      Commercial: col((r) => r.electricity.Commercial),
-      Agriculture: col((r) => r.electricity.Agriculture),
-      Others: col((r) => (r.electricity.Transport || 0) + (r.electricity.Cooking || 0) + (r.electricity.Telecom || 0))
-    },
-    electricityTotal: col((r) => r.electricityTotal),
+    demand,
+    demandTotal,
+    electricity,
+    electricityTotal,
     supply,
     supplyTotal,
     emissions,
-    emissionsPerPerson: rows.map((r, i) => emissions[i] / (r.population / 1e6)),
-    cleanShare: supply.clean.map((v, i) => (v / supplyTotal[i]) * 100),
-    coalShare: supply.coal.map((v, i) => (v / supplyTotal[i]) * 100)
+    emissionsPerPerson: rows.map((r, i) => emissions[i] / ((r.population || local.population?.[i] || 85e6) / 1e6)),
+    cleanShare: supply.clean.map((v, i) => (v / (supplyTotal[i] || 1)) * 100),
+    coalShare: supply.coal.map((v, i) => (v / (supplyTotal[i] || 1)) * 100)
   };
 };
 

@@ -36,7 +36,7 @@ export const sectorGroups = [
     icon: "home",
     items: [
       { id: "bstruct", label: "Floor space by building type", type: "stack", lever: 41, levelCount: 3, title: "Urban residential floor space by building type", subtitle: "2021 and 2050 by ambition level (levels 1 to 3 only). ✓ = your lever setting", unit: "% of floor space", src: "X.a-RM, structure of cities", series: { "High rise": [34, 20, 45, 60], "Horizontal development": [65, 66, 41, 26], "Affordable housing": [1, 14, 14, 14] }, colors: [colors.blue, colors.amber, colors.green] },
-      { id: "bsmart", label: "Smart building measures", type: "stack", lever: 42, noBaseYear: true, stacked: false, title: "Smart building measures in new urban homes", subtitle: "Penetration in 2050 by ambition level. ✓ = your lever setting", unit: "% of new stock", src: "X.a-RM, penetration of smart building interventions", series: { "High rise": [11, 54, 81, 98], "Horizontal development": [5, 43, 60, 87], "Affordable housing": [0, 0, 5, 10] }, colors: [colors.blue, colors.amber, colors.green] }
+      { id: "bsmart", label: "Smart building measures", type: "stack", lever: 44, noBaseYear: true, stacked: false, title: "Smart building measures in new urban homes", subtitle: "Penetration in 2050 by ambition level. ✓ = your lever setting", unit: "% of new stock", src: "X.a-RM, penetration of smart building interventions", series: { "High rise": [11, 54, 81, 98], "Horizontal development": [5, 43, 60, 87], "Affordable housing": [0, 0, 5, 10] }, colors: [colors.blue, colors.amber, colors.green] }
     ]
   }
 ];

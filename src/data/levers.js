@@ -322,31 +322,11 @@ export const leverGroups = [
           s4: 3,
           saved: 3
         },
-        desc: ["Assumes structure of cities (Residential Floor Space): (High Rise, Horizontal, Affordable Housing) = (19%,67%,14%) in 2050.", "Assumes structure of cities (Residential Floor Space): (High Rise, Horizontal, Affordable Housing) = (45%, 41%,14%) in 2050.", "Assumes structure of cities (Residential Floor Space): (High Rise, Horizontal, Affordable Housing) = (60%, 26%,14%) in 2050.", ""]
-      },
-      {
-        id: 42,
-        name: "Efficient home envelopes",
-        levels: {
-          s1: 1,
-          bau: 2,
-          s3: 3,
-          s4: 4,
-          saved: 4
-        },
-        desc: ["Assumes poor compliance to building efficiency standards i.e. ECBC code. In 2050, penetration of smart buildings interventions in (1) Residential buildings: (High rise, Horizontal Development, Affordable Housing)= (11%, 5%, 0%) (2) Commercial buildings: 25% compliant buildings", "Assumes a rising compliance of building efficiency standards i.e. ECBC code. In 2050, penetration of smart buildings interventions in (1) Residential buildings: (High rise, Horizontal Development, Affordable Housing)= (54%, 43%, 0%) (2) Commercial buildings: 50% compliant buildings", "Assumes aggressive adoption of building efficiency standards i.e. ECBC code. In 2050, penetration of smart buildings interventions in (1) Residential buildings: (High rise, Horizontal Development, Affordable Housing)= (81%, 60%, 0%) (2) Commercial buildings: 75% compliant buildings", "Assumes mandatory compliance of building efficiency standards i.e. ECBC code. In 2050, penetration of smart buildings interventions in (1) Residential buildings: (High rise, Horizontal Development, Affordable Housing)= (98%, 87%, 0%) (2) Commercial buildings: 100% compliant buildings"]
-      },
-      {
-        id: 43,
-        name: "Efficient home lighting and appliances",
-        levels: {
-          s1: 1,
-          bau: 2,
-          s3: 3,
-          s4: 4,
-          saved: 4
-        },
-        desc: ["Assumes no improvement. (1) Residential- Configuration of Low (L), Medium (M) and High (H) efficiency devices: (78%,15%,7%) in 2050. Configuration of lighting devices: (Incandescent bulbs, Tube lights, CFL, LED): (0%, 10%, 0%, 90%) in 2050. (2) Commercial- Configuration of (L,M,H)= (50%,50%,0%) in 2050.", "Assumes an increased adoption of efficient devices. (1) Residential- Configuration of Low (L), Medium (M) and High (H) efficiency devices: (42%,39%,19%) in 2050. Configuration of lighting devices: (Incandescent bulbs, Tube lights, CFL, LED): (11.7%, 7.9%, 0%, 80.5%) in 2035. 100% LED from 2040 onwards. (2) Commercial- Configuration of (L,M,H)= (20%,50%,30%) in 2050.", "Assumes an aggressive uptake of highly efficient devices. (1) Residential- Configuration of Low (L), Medium (M) and High (H) efficiency devices: (12%,40%,48%) in 2050. Configuration of lighting devices: (Incandescent bulbs, Tube lights, CFL, LED): (14.5%, 9.8%, 0%, 75.6%) in 2030. 100% LED from 2035 onwards. (2) Commercial- Configuration of (L,M,H)= (10%,40%,50%) in 2050.", "Assumes a complete market transformation with no low efficient devices. (1) Residential- Configuration of Low (L), Medium (M) and High (H) efficiency devices: (2%,12%,86%) in 2050. Configuration of lighting devices: (Incandescent bulbs, Tube lights, CFL, LED): (19.4%, 13.1%, 0.05%, 67.5%) in 2025. 100% LED from 2030 onwards. (2) Commercial- Configuration of (L,M,H)=(0%,20%,80%) in 2050."]
+        desc: [
+          "Assumes structure of cities (Residential Floor Space): (High Rise, Horizontal, Affordable Housing) = (19%,67%,14%) in 2050.",
+          "Assumes structure of cities (Residential Floor Space): (High Rise, Horizontal, Affordable Housing) = (45%, 41%,14%) in 2050.",
+          "Assumes structure of cities (Residential Floor Space): (High Rise, Horizontal, Affordable Housing) = (60%, 26%,14%) in 2050."
+        ]
       },
       {
         id: 44,
@@ -370,7 +350,12 @@ export const leverGroups = [
           s4: 4,
           saved: 2
         },
-        desc: ["Commercial- Configuration of (L,M,H)= (50%,50%,0%) in 2050.", "Commercial- Configuration of (L,M,H)= (20%,50%,30%) in 2050.", "Commercial- Configuration of (L,M,H)= (10%,40%,50%) in 2050.", "Commercial- Configuration of (L,M,H)=(0%,20%,80%) in 2050."]
+        desc: [
+          "Commercial- Configuration of (L,M,H)= (50%,50%,0%) in 2050.",
+          "Commercial- Configuration of (L,M,H)= (20%,50%,30%) in 2050.",
+          "Commercial- Configuration of (L,M,H)= (10%,40%,50%) in 2050.",
+          "Commercial- Configuration of (L,M,H)=(0%,20%,80%) in 2050."
+        ]
       }
     ]
   },
@@ -388,7 +373,12 @@ export const leverGroups = [
           s4: 4,
           saved: 2
         },
-        desc: ["Assumes poor improvement in industrial efficiency by 5-15% up to 2050.", "Assumes a gradual enhancement of penetration of EE in Industry,  Industrial efficiency improves by 20-30% up to 2050", "Assumes the implementation of best available technology in each sector improving the efficiency level by 30-40% in 2050", "Assumes the maximum possible improvement that can be achieved in the industry sector, the efficiency level of industries improves by 40-60% in 2050"]
+        desc: [
+          "Assumes poor improvement in industrial efficiency by 5-15% up to 2050.",
+          "Assumes a gradual enhancement of penetration of EE in Industry,  Industrial efficiency improves by 20-30% up to 2050",
+          "Assumes the implementation of best available technology in each sector improving the efficiency level by 30-40% in 2050",
+          "Assumes the maximum possible improvement that can be achieved in the industry sector, the efficiency level of industries improves by 40-60% in 2050"
+        ]
       },
       {
         id: 47,
@@ -400,7 +390,12 @@ export const leverGroups = [
           s4: 1,
           saved: 2
         },
-        desc: ["Default technology options", "Increased use of waste Heat Recovery", "Increased use of Electricity from the Grid.", "Increased use of Alternate Fuels and Raw Materials"]
+        desc: [
+          "Default technology options",
+          "Increased use of waste Heat Recovery",
+          "Increased use of Electricity from the Grid.",
+          "Increased use of Alternate Fuels and Raw Materials"
+        ]
       },
       {
         id: 48,
@@ -412,12 +407,18 @@ export const leverGroups = [
           s4: 1,
           saved: 2
         },
-        desc: ["Default- maximum use of solid fuel.", "Switch to Electric Furnace", "Switch to more Gas based Direct Reduced Iron", "Increased use of Grid electricity."]
+        desc: [
+          "Default- maximum use of solid fuel.",
+          "Switch to Electric Furnace",
+          "Switch to more Gas based Direct Reduced Iron",
+          "Increased use of Grid electricity.",
+          "Increased use of Scrap"
+        ]
       }
     ]
   },
   {
-    group: "Agriculture and cooking",
+    group: "Agriculture",
     color: "#CA8A04",
     levers: [
       {
@@ -430,7 +431,12 @@ export const leverGroups = [
           s4: 4,
           saved: 2
         },
-        desc: ["No improvement in fuel efficiency of tractors. The demand for diesel rises to 23.5 TWh in 2030 and remains constant thereafter.", "Fuel efficiency improves in this scenario resulting in diesel demand of 21.4 TWh in 2040.", "Fuel efficiency further improves in this scenario. The demand for diesel reaches 19.8 TWh in 2040 and remains constant.", "Fuel efficiency of tractors improves significantly leading to diesel demand at 18.3 TWh in 2040 and remains constant thereafter."]
+        desc: [
+          "No improvement in fuel efficiency of tractors. The demand for diesel rises to 23.5 TWh in 2030 and remains constant thereafter.",
+          "Fuel efficiency improves in this scenario resulting in diesel demand of 21.4 TWh in 2040.",
+          "Fuel efficiency further improves in this scenario. The demand for diesel reaches 19.8 TWh in 2040 and remains constant.",
+          "Fuel efficiency of tractors improves significantly leading to diesel demand at 18.3 TWh in 2040 and remains constant thereafter."
+        ]
       },
       {
         id: 52,
@@ -442,7 +448,35 @@ export const leverGroups = [
           s4: 4,
           saved: 2
         },
-        desc: ["Assumes pessimistic scenario wherein Diesel meets 2%, electricity meets 88% and solar meets 10% of the total irrigation demand (2050).", "Assumes an efficient scenario wherein diesel meets 0%, electricity meets 75% while Solar penetration reaches 25% in 2050.", "An aggressive renewable rich scenario wherein the share of solar rises to 30% and electricity share becomes 70% 2050. Diesel pumps have been phased out.", "A highly optimistic scenario. Solar and electricity meets 50% of the total demand each by 2050. Diesel pumps have been phased out."]
+        desc: [
+          "Assumes pessimistic scenario wherein Diesel meets 2%, electricity meets 88% and solar meets 10% of the total irrigation demand (2050).",
+          "Assumes an efficient scenario wherein diesel meets 0%, electricity meets 75% while Solar penetration reaches 25% in 2050.",
+          "An aggressive renewable rich scenario wherein the share of solar rises to 30% and electricity share becomes 70% 2050. Diesel pumps have been phased out.",
+          "A highly optimistic scenario. Solar and electricity meets 50% of the total demand each by 2050. Diesel pumps have been phased out."
+        ]
+      }
+    ]
+  },
+  {
+    group: "Cooking",
+    color: "#EAB308",
+    levers: [
+      {
+        id: 50,
+        name: "Temperature Rise",
+        levels: {
+          s1: 1,
+          bau: 1,
+          s3: 1,
+          s4: 1,
+          saved: 1
+        },
+        desc: [
+          "Assumes no external temperature rise till 2050. (Lowest possible of the range)",
+          "Assumes a 2 degree Celsius temperature rise till 2050.",
+          "An aggressive scenario assuming a 4 degree Celsius temperature rise till 2050.",
+          "Since the industrial revolution, the world's temperature has risen by almost 1˚C"
+        ]
       },
       {
         id: 49,
@@ -454,7 +488,12 @@ export const leverGroups = [
           s4: 4,
           saved: 2
         },
-        desc: ["A highly pessimistic scenario wherein 47% of Rural use non-clean fuels. 36% use LPG and only 16 % use electricity for cooking in 2050", "A clean energy scenario wherein PNG access is made available to 2.7% of the rural households (from nil at present). Only 36% rural households use non-clean fuels.", "Assumes an aggressive campaign towards clean energy with 28% rural households use electricity, 37% LPG and 3.6% PNG.", "A highly efficient scenario wherein 37% rural households use electricity and 37% depend on LPG (2050)."]
+        desc: [
+          "A highly pessimistic scenario wherein 47% of Rural use non-clean fuels. 36% use LPG and only 16 % use electricity for cooking in 2050",
+          "A clean energy scenario wherein PNG access is made available to 2.7% of the rural households (from nil at present). Only 36% rural households use non-clean fuels.",
+          "Assumes an aggressive campaign towards clean energy with 28% rural households use electricity, 37% LPG and 3.6% PNG.",
+          "A highly efficient scenario wherein 37% rural households use electricity and 37% depend on LPG (2050)."
+        ]
       }
     ]
   },
