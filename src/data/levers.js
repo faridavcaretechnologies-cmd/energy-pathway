@@ -277,10 +277,14 @@ export const leverGroups = [
           s1: 1,
           bau: 2,
           s3: 3,
-          s4: 4,
+          s4: 3,
           saved: 3
         },
-        desc: ["Assumes a slow but rising share of EV penetration for 2W-31%, 3W-45%, taxis-40%, cars-30% and buses-59%. Share of FCVs in cars is almost zero in 2050", "Assumes a favourable scenario for EV penetration, share of cars-71% , 2W-47%, 3W-70%, taxis-93% and buses-82% in 2050. Share of FCV’s in cars is 2%  in 2050.", "A more favourable scenario, with EV penetration for cars-96%, 2W- 59%, buses-92% in 2050. 3W and  taxis 100% each by 2050 .The share of FCV’s in cars is 4% 2050.", "A highly optimistic scenario wherein EV shares rise to 95% for cars, 69% for 2W and 95% for buses by 2050 . 3W and  taxis reach 100% each in 2050. Share of FCVs in cars become 5% in 2050"]
+        desc: [
+          "Assumes a slow but rising share of EV penetration for 2W-31%, 3W-45%, taxis-40%, cars-30% and buses-59%. Share of FCVs in cars is almost zero in 2050",
+          "Assumes a favourable scenario for EV penetration, share of cars-71% , 2W-47%, 3W-70%, taxis-93% and buses-82% in 2050. Share of FCV’s in cars is 2%  in 2050.",
+          "A more favourable scenario, with EV penetration for cars-96%, 2W- 59%, buses-92% in 2050. 3W and  taxis 100% each by 2050 .The share of FCV’s in cars is 4% 2050."
+        ]
       },
       {
         id: 39,
