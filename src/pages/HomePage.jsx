@@ -94,7 +94,15 @@ const applyApi = (local, api) => {
           },
           agricultureBreakdown: {
             electricPumps: interp(prev.agricultureBreakdown?.electricPumps, next.agricultureBreakdown?.electricPumps)
-          }
+          },
+          electricityDemand: prev.electricityDemand && next.electricityDemand ? {
+            industry: interp(prev.electricityDemand.industry, next.electricityDemand.industry),
+            residential: interp(prev.electricityDemand.residential, next.electricityDemand.residential),
+            commercial: interp(prev.electricityDemand.commercial, next.electricityDemand.commercial),
+            agriculture: interp(prev.electricityDemand.agriculture, next.electricityDemand.agriculture),
+            other: interp(prev.electricityDemand.other ?? prev.electricityDemand.Others, next.electricityDemand.other ?? next.electricityDemand.Others),
+            total: interp(prev.electricityDemand.total, next.electricityDemand.total)
+          } : (prev.electricityDemand || next.electricityDemand)
         };
       });
 
@@ -129,7 +137,14 @@ const applyApi = (local, api) => {
     ? col((r) => r.emissionsMtCO2e)
     : local.emissions;
 
-  const electricity = rows[0]?.electricity ? {
+  const hasElecDemand = rows[0]?.electricityDemand != null;
+  const electricity = hasElecDemand ? {
+    Industry: col((r) => r.electricityDemand?.industry ?? 0),
+    Residential: col((r) => r.electricityDemand?.residential ?? 0),
+    Commercial: col((r) => r.electricityDemand?.commercial ?? 0),
+    Agriculture: col((r) => r.electricityDemand?.agriculture ?? 0),
+    Others: col((r) => r.electricityDemand?.other ?? r.electricityDemand?.Others ?? 0)
+  } : rows[0]?.electricity ? {
     Industry: col((r) => r.electricity.Industry || 0),
     Residential: col((r) => r.electricity.Residential || 0),
     Commercial: col((r) => r.electricity.Commercial || 0),
@@ -143,9 +158,17 @@ const applyApi = (local, api) => {
     Others: local.electricity.Others
   };
 
-  const electricityTotal = rows.map((_, i) =>
-    electricity.Industry[i] + electricity.Residential[i] + electricity.Commercial[i] + electricity.Agriculture[i] + electricity.Others[i]
-  );
+  const electricityTotal = hasElecDemand
+    ? col((r) => r.electricityDemand?.total ?? (
+        (r.electricityDemand?.industry || 0) +
+        (r.electricityDemand?.residential || 0) +
+        (r.electricityDemand?.commercial || 0) +
+        (r.electricityDemand?.agriculture || 0) +
+        (r.electricityDemand?.other || 0)
+      ))
+    : rows.map((_, i) =>
+        electricity.Industry[i] + electricity.Residential[i] + electricity.Commercial[i] + electricity.Agriculture[i] + electricity.Others[i]
+      );
 
   return {
     ...local,
