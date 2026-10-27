@@ -12,8 +12,8 @@ const Sidebar = ({ isOpen, levels, gdpCase, scenarioKey, changedCount, onLeverCh
           <p className="sidebar_title">GDP</p>
           <div className="sidebar_panel">
             <p className="mb-[8px] text-[11px] font-semibold text-[#5F6F7A]">Growth of economy</p>
-            <div className="segment_group grid-cols-4">
-              {[1, 2, 3, 4].map((level) => (
+            <div className="segment_group grid-cols-2">
+              {[1, 2].map((level) => (
                 <button
                   key={level}
                   type="button"
@@ -25,12 +25,7 @@ const Sidebar = ({ isOpen, levels, gdpCase, scenarioKey, changedCount, onLeverCh
               ))}
             </div>
             <p className="mt-[8px] text-[12px] text-[#5F6F7A]">
-              {{
-                1: "Level 1: 10% GDP growth path",
-                2: "Level 2: 8% GDP growth path",
-                3: "Level 3: 6% GDP growth path",
-                4: "Level 4: 4% GDP growth path"
-              }[gdpCase] || `Level ${gdpCase}: GDP growth path`}
+              {Number(gdpCase) === 1 ? "Level 1: medium growth path" : "Level 2: high growth path"}
             </p>
           </div>
         </div>
