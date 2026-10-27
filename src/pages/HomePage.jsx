@@ -10,8 +10,8 @@ import { YEARS } from "../data/baseData";
 
 // In dev, src/setupProxy.js forwards this to http://82.112.234.108:3005
 const API_URL = "/api/energy-demand";
-// GDP scenarios: 1 = high growth, 2 = medium growth
-const GDP_SCENARIO_ID = { 1: 2, 2: 1, medium: 2, high: 1 };
+// GDP scenarios: 1 = scenario 1, 2 = scenario 2
+const GDP_SCENARIO_ID = { 1: 1, 2: 2, medium: 1, high: 2 };
 const SCENARIO_LEVEL_NUM = { s1: 1, bau: 2, s3: 3, s4: 4 };
 const DEBOUNCE_MS = 300;
 const TIMEOUT_MS = 20000;
@@ -24,7 +24,7 @@ const buildBody = (levels, gdpCase) => {
   const scenarioKey = matchScenario(levels);
   const scenarioLevel = SCENARIO_LEVEL_NUM[scenarioKey] || 4;
   return {
-    scenario: GDP_SCENARIO_ID[gdpCase] || (Number(gdpCase) === 1 ? 2 : 1),
+    scenario: GDP_SCENARIO_ID[gdpCase] || (Number(gdpCase) === 2 ? 2 : 1),
     level: scenarioLevel,
     levels: {
       passengerDemand: levels[34] ?? 4,
