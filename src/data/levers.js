@@ -130,7 +130,7 @@ export const demandGroups = [
       },
       {
         "id": 42,
-        "name": "Efficient home envelopes",
+        "name": "Efficient Residential home envelopes",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -147,7 +147,7 @@ export const demandGroups = [
       },
       {
         "id": 43,
-        "name": "Efficient home lighting and appliances",
+        "name": "Efficient Residential home lighting and appliances",
         "levels": {
           "s1": 1,
           "bau": 2,
