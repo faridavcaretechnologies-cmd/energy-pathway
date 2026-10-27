@@ -1,9 +1,9 @@
 import { useState } from "react";
 import LeverGroup from "../levers/LeverGroup";
-import { leverGroups } from "../../data/levers";
+import { demandGroups, supplyGroups } from "../../data/levers";
 import { SCENARIOS } from "../../data/baseData";
 const Sidebar = ({ isOpen, levels, gdpCase, scenarioKey, changedCount, onLeverChange, onGdpChange, onScenarioChange, onClose }) => {
-  const [openGroup, setOpenGroup] = useState(leverGroups[0].group);
+  const [openGroup, setOpenGroup] = useState(demandGroups[0].group);
   return (
     <>
       {isOpen && <div className="overlay" onClick={onClose} />}
@@ -12,12 +12,26 @@ const Sidebar = ({ isOpen, levels, gdpCase, scenarioKey, changedCount, onLeverCh
           <p className="sidebar_title">GDP</p>
           <div className="sidebar_panel">
             <p className="mb-[8px] text-[11px] font-semibold text-[#5F6F7A]">Growth of economy</p>
-            <div className="segment_group grid-cols-2">
-              {[{ key: "medium", level: 1 }, { key: "high", level: 2 }].map((item) => (
-                <button key={item.key} type="button" onClick={() => onGdpChange(item.key)} className={`segment_button ${gdpCase === item.key ? "segment_button_active" : ""}`}>{item.level}</button>
+            <div className="segment_group grid-cols-4">
+              {[1, 2, 3, 4].map((level) => (
+                <button
+                  key={level}
+                  type="button"
+                  onClick={() => onGdpChange(level)}
+                  className={`segment_button ${Number(gdpCase) === level ? "segment_button_active" : ""}`}
+                >
+                  {level}
+                </button>
               ))}
             </div>
-            <p className="mt-[8px] text-[12px] text-[#5F6F7A]">{gdpCase === "high" ? "Level 2: high growth path" : "Level 1: medium growth path"}</p>
+            <p className="mt-[8px] text-[12px] text-[#5F6F7A]">
+              {{
+                1: "Level 1: 10% GDP growth path",
+                2: "Level 2: 8% GDP growth path",
+                3: "Level 3: 6% GDP growth path",
+                4: "Level 4: 4% GDP growth path"
+              }[gdpCase] || `Level ${gdpCase}: GDP growth path`}
+            </p>
           </div>
         </div>
         <div className="sidebar_section">
@@ -32,7 +46,88 @@ const Sidebar = ({ isOpen, levels, gdpCase, scenarioKey, changedCount, onLeverCh
           </div>
           <p className="mt-[8px] text-[12px] leading-[1.45] text-[#5F6F7A]">{scenarioKey ? SCENARIOS[scenarioKey].desc : "Custom pathway: a mix of lever levels you set."}</p>
         </div>
-        {leverGroups.map((group) => (
+
+        <div
+          className="sidebar_category_header"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "16px 16px 8px 16px",
+            marginTop: "12px",
+            borderTop: "1px solid #E2E8F0"
+          }}
+        >
+          <span
+            className="sidebar_category_title"
+            style={{
+              fontSize: "12px",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              color: "#475569",
+              margin: 0
+            }}
+          >
+            Demand
+          </span>
+          <span
+            className="sidebar_category_badge"
+            style={{
+              fontSize: "11px",
+              fontWeight: 600,
+              color: "#64748B",
+              backgroundColor: "#F1F5F9",
+              padding: "2px 8px",
+              borderRadius: "10px"
+            }}
+          >
+            5 sectors
+          </span>
+        </div>
+        {demandGroups.map((group) => (
+          <LeverGroup key={group.group} group={group} levels={levels} isOpen={openGroup === group.group} onToggle={() => setOpenGroup(openGroup === group.group ? null : group.group)} onChange={onLeverChange} />
+        ))}
+
+        <div
+          className="sidebar_category_header"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "16px 16px 8px 16px",
+            marginTop: "12px",
+            borderTop: "1px solid #E2E8F0"
+          }}
+        >
+          <span
+            className="sidebar_category_title"
+            style={{
+              fontSize: "12px",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              color: "#475569",
+              margin: 0
+            }}
+          >
+            Supply
+          </span>
+          <span
+            className="sidebar_category_badge"
+            style={{
+              fontSize: "11px",
+              fontWeight: 600,
+              color: "#64748B",
+              backgroundColor: "#F1F5F9",
+              padding: "2px 8px",
+              borderRadius: "10px"
+            }}
+          >
+            3 sectors
+          </span>
+        </div>
+        {supplyGroups.map((group) => (
           <LeverGroup key={group.group} group={group} levels={levels} isOpen={openGroup === group.group} onToggle={() => setOpenGroup(openGroup === group.group ? null : group.group)} onChange={onLeverChange} />
         ))}
       </aside>
