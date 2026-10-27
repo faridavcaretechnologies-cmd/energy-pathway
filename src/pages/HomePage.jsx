@@ -8,21 +8,24 @@ import { allLevers, levelsFor } from "../data/levers";
 import { matchScenario, runModel } from "../data/model";
 import { YEARS } from "../data/baseData";
 
-// In dev, src/setupProxy.js forwards this to http://82.112.234.108:3006
+// In dev, src/setupProxy.js forwards this to http://82.112.234.108:3005
 const API_URL = "/api/energy-demand";
 // GDP scenarios: 1 = medium growth, 2 = high growth
 const GDP_SCENARIO_ID = { 1: 1, 2: 2, medium: 1, high: 2 };
+const SCENARIO_LEVEL_NUM = { s1: 1, bau: 2, s3: 3, s4: 4 };
 const DEBOUNCE_MS = 300;
 const TIMEOUT_MS = 20000;
 const BAU_LEVELS = levelsFor("bau");
 
 const isDesktop = () => typeof window !== "undefined" && window.innerWidth >= 1024;
 
-// Request body matching http://82.112.234.108:3006/api/energy-demand
+// Request body matching http://82.112.234.108:3005/api/energy-demand
 const buildBody = (levels, gdpCase) => {
+  const scenarioKey = matchScenario(levels);
+  const scenarioLevel = SCENARIO_LEVEL_NUM[scenarioKey] || 2;
   return {
     scenario: GDP_SCENARIO_ID[gdpCase] || (Number(gdpCase) === 1 ? 1 : 2),
-    level: 0,
+    level: scenarioLevel,
     levels: {
       passengerDemand: levels[34] ?? 4,
       passengerMode: levels[35] ?? 2,
