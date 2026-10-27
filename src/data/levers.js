@@ -114,7 +114,7 @@ export const demandGroups = [
     "levers": [
       {
         "id": 41,
-        "name": "Urban planning",
+        "name": "Residential urban planning",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -129,6 +129,40 @@ export const demandGroups = [
         ]
       },
       {
+        "id": 42,
+        "name": "Efficient home envelopes",
+        "levels": {
+          "s1": 1,
+          "bau": 2,
+          "s3": 3,
+          "s4": 4,
+          "saved": 4
+        },
+        "desc": [
+          "Assumes poor compliance to building efficiency standards i.e. ECBC code. In 2050, penetration of smart buildings interventions in (1) Residential buildings: (High rise, Horizontal Development, Affordable Housing)= (11%, 5%, 0%) (2) Commercial buildings: 25% compliant buildings",
+          "Assumes a rising compliance of building efficiency standards i.e. ECBC code. In 2050, penetration of smart buildings interventions in (1) Residential buildings: (High rise, Horizontal Development, Affordable Housing)= (54%, 43%, 0%) (2) Commercial buildings: 50% compliant buildings",
+          "Assumes aggressive adoption of building efficiency standards i.e. ECBC code. In 2050, penetration of smart buildings interventions in (1) Residential buildings: (High rise, Horizontal Development, Affordable Housing)= (81%, 60%, 0%) (2) Commercial buildings: 75% compliant buildings",
+          "Assumes mandatory compliance of building efficiency standards i.e. ECBC code. In 2050, penetration of smart buildings interventions in (1) Residential buildings: (High rise, Horizontal Development, Affordable Housing)= (98%, 87%, 0%) (2) Commercial buildings: 100% compliant buildings"
+        ]
+      },
+      {
+        "id": 43,
+        "name": "Efficient home lighting and appliances",
+        "levels": {
+          "s1": 1,
+          "bau": 2,
+          "s3": 3,
+          "s4": 4,
+          "saved": 4
+        },
+        "desc": [
+          "Assumes no improvement. (1) Residential- Configuration of Low (L), Medium (M) and High (H) efficiency devices: (78%,15%,7%) in 2050. Configuration of lighting devices: (Incandescent bulbs, Tube lights, CFL, LED): (0%, 10%, 0%, 90%) in 2050. (2) Commercial- Configuration of (L,M,H)= (50%,50%,0%) in 2050.",
+          "Assumes an increased adoption of efficient devices. (1) Residential- Configuration of Low (L), Medium (M) and High (H) efficiency devices: (42%,39%,19%) in 2050. Configuration of lighting devices: (Incandescent bulbs, Tube lights, CFL, LED): (11.7%, 7.9%, 0%, 80.5%) in 2035. 100% LED from 2040 onwards. (2) Commercial- Configuration of (L,M,H)= (20%,50%,30%) in 2050.",
+          "Assumes an aggressive uptake of highly efficient devices. (1) Residential- Configuration of Low (L), Medium (M) and High (H) efficiency devices: (12%,40%,48%) in 2050. Configuration of lighting devices: (Incandescent bulbs, Tube lights, CFL, LED): (14.5%, 9.8%, 0%, 75.6%) in 2030. 100% LED from 2035 onwards. (2) Commercial- Configuration of (L,M,H)= (10%,40%,50%) in 2050.",
+          "Assumes a complete market transformation with no low efficient devices. (1) Residential- Configuration of Low (L), Medium (M) and High (H) efficiency devices: (2%,12%,86%) in 2050. Configuration of lighting devices: (Incandescent bulbs, Tube lights, CFL, LED): (19.4%, 13.1%, 0.05%, 67.5%) in 2025. 100% LED from 2030 onwards. (2) Commercial- Configuration of (L,M,H)=(0%,20%,80%) in 2050."
+        ]
+      },
+      {
         "id": 44,
         "name": "Efficient commercial envelopes",
         "levels": {
@@ -139,10 +173,10 @@ export const demandGroups = [
           "saved": 2
         },
         "desc": [
-          "",
-          "",
-          "",
-          ""
+          "Assumes 25% of commercial buildings are ECBC compliant by 2050.",
+          "Assumes 50% of commercial buildings are ECBC compliant by 2050.",
+          "Assumes 75% of commercial buildings are ECBC compliant by 2050.",
+          "Assumes 100% of commercial buildings are ECBC compliant by 2050."
         ]
       },
       {

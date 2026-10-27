@@ -33,6 +33,11 @@ const buildBody = (levels, gdpCase) => {
       fuelShare: levels[37] ?? 2,
       freightDemand: levels[39] ?? 4,
       freightMode: levels[40] ?? 2,
+      residentialUrbanPlanning: levels[41] ?? 3,
+      residentialSmartShare: levels[42] ?? 4,
+      residentialEfficiency: levels[43] ?? 4,
+      commercialSmartShare: levels[44] ?? 4,
+      commercialEfficiency: levels[45] ?? 4,
       industryEfficiency: levels[46] ?? 4,
       industryCementFuel: levels[47] ?? 4,
       industrySteelFuel: levels[48] ?? 5,
@@ -157,13 +162,29 @@ const applyApi = (local, api) => {
 const callApi = async (levels, gdpCase, signal) => {
   const body = buildBody(levels, gdpCase);
   console.log("[API] request energy-demand", body);
-  const res = await fetch(API_URL, {
+  let res = await fetch(API_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
     signal
   });
-  const data = await res.json().catch(() => null);
+  let data = await res.json().catch(() => null);
+
+  // If the backend validator rejects an unknown setting, prune it and retry seamlessly
+  while (!res.ok && data && data.error && data.error.includes("Unknown transport setting:")) {
+    const unknownKey = data.error.split("Unknown transport setting:")[1]?.trim();
+    if (!unknownKey || !body.levels[unknownKey]) break;
+    console.warn(`[API] Pruning unsupported setting '${unknownKey}' and retrying`);
+    delete body.levels[unknownKey];
+    res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal
+    });
+    data = await res.json().catch(() => null);
+  }
+
   if (!res.ok) throw new Error(`${res.status} ${data && data.error ? data.error : res.statusText}`);
   console.log("[API] response energy-demand", data);
   return data;
