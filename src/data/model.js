@@ -27,6 +27,7 @@ const runRaw = (levels, gdpCase) => {
   allLevers.forEach((lever) => {
     const effect = EFFECT[lever.id];
     if (!effect) return;
+    if (lever.id === 44 || lever.id === 45) return; // whatever selected, pass 0 effect
     const current = levels[lever.id];
     const down = lever.levels.bau - current;
     const up = current - lever.levels.bau;

@@ -36,8 +36,8 @@ const buildBody = (levels, gdpCase) => {
       residentialUrbanPlanning: levels[41] ?? 3,
       residentialSmartShare: levels[42] ?? 4,
       residentialEfficiency: levels[43] ?? 4,
-      commercialSmartShare: levels[44] ?? 4,
-      commercialEfficiency: levels[45] ?? 4,
+      commercialSmartShare: 0,
+      commercialEfficiency: 0,
       industryEfficiency: levels[46] ?? 4,
       industryCementFuel: levels[47] ?? 4,
       industrySteelFuel: levels[48] ?? 5,
@@ -170,11 +170,17 @@ const callApi = async (levels, gdpCase, signal) => {
   });
   let data = await res.json().catch(() => null);
 
-  // If the backend validator rejects an unknown setting, prune it and retry seamlessly
-  while (!res.ok && data && data.error && data.error.includes("Unknown transport setting:")) {
-    const unknownKey = data.error.split("Unknown transport setting:")[1]?.trim();
-    if (!unknownKey || !body.levels[unknownKey]) break;
-    console.warn(`[API] Pruning unsupported setting '${unknownKey}' and retrying`);
+  // If the backend validator rejects an unknown or invalid setting, prune it and retry seamlessly
+  while (!res.ok && data && data.error && (data.error.includes("Unknown transport setting:") || data.error.includes("Invalid building setting"))) {
+    let unknownKey = null;
+    if (data.error.includes("Unknown transport setting:")) {
+      unknownKey = data.error.split("Unknown transport setting:")[1]?.trim();
+    } else if (data.error.includes("Invalid building setting")) {
+      const match = data.error.match(/Invalid building setting\s+([a-zA-Z0-9_]+)/);
+      unknownKey = match ? match[1] : null;
+    }
+    if (!unknownKey || !(unknownKey in body.levels)) break;
+    console.warn(`[API] Pruning rejected setting '${unknownKey}' and retrying`);
     delete body.levels[unknownKey];
     res = await fetch(API_URL, {
       method: "POST",
