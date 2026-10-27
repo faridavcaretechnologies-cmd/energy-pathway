@@ -10,8 +10,8 @@ import { YEARS } from "../data/baseData";
 
 // In dev, src/setupProxy.js forwards this to http://82.112.234.108:3005
 const API_URL = "/api/energy-demand";
-// GDP scenarios: 1 = medium growth, 2 = high growth
-const GDP_SCENARIO_ID = { 1: 1, 2: 2, medium: 1, high: 2 };
+// GDP scenarios: 1 = high growth, 2 = medium growth
+const GDP_SCENARIO_ID = { 1: 2, 2: 1, medium: 2, high: 1 };
 const SCENARIO_LEVEL_NUM = { s1: 1, bau: 2, s3: 3, s4: 4 };
 const DEBOUNCE_MS = 300;
 const TIMEOUT_MS = 20000;
@@ -22,27 +22,30 @@ const isDesktop = () => typeof window !== "undefined" && window.innerWidth >= 10
 // Request body matching http://82.112.234.108:3005/api/energy-demand
 const buildBody = (levels, gdpCase) => {
   const scenarioKey = matchScenario(levels);
-  const scenarioLevel = SCENARIO_LEVEL_NUM[scenarioKey] || 2;
+  const scenarioLevel = SCENARIO_LEVEL_NUM[scenarioKey] || 4;
   return {
-    scenario: GDP_SCENARIO_ID[gdpCase] || (Number(gdpCase) === 1 ? 1 : 2),
+    scenario: GDP_SCENARIO_ID[gdpCase] || (Number(gdpCase) === 1 ? 2 : 1),
     level: scenarioLevel,
     levels: {
       passengerDemand: levels[34] ?? 4,
-      passengerMode: levels[35] ?? 2,
-      publicPrivate: levels[36] ?? 2,
-      fuelShare: levels[37] ?? 2,
+      passengerMode: levels[35] ?? 4,
+      publicPrivate: levels[36] ?? 4,
+      fuelShare: levels[37] ?? 4,
       freightDemand: levels[39] ?? 4,
-      freightMode: levels[40] ?? 2,
+      freightMode: levels[40] ?? 4,
+      agricultureDemand: levels[51] ?? 4,
+      agricultureFuelMix: levels[52] ?? 4,
       residentialUrbanPlanning: levels[41] ?? 3,
       residentialSmartShare: levels[42] ?? 4,
       residentialEfficiency: levels[43] ?? 4,
       commercialSmartShare: 0,
       commercialEfficiency: 0,
+      solarWaterHeater: levels[19] ?? 1,
       industryEfficiency: levels[46] ?? 4,
       industryCementFuel: levels[47] ?? 4,
       industrySteelFuel: levels[48] ?? 5,
-      agricultureFuelMix: levels[52] ?? 2,
-      cookingFuelMix: levels[49] ?? 2
+      cookingFuelMix: levels[49] ?? 4,
+      temperatureRise: levels[50] ?? 2
     }
   };
 };
