@@ -1,9 +1,9 @@
 import StatCard from "../common/StatCard";
 import ChartCard from "../common/ChartCard";
-import DataTable from "../common/DataTable";
+// import DataTable from "../common/DataTable";
 import StackedAreaChart from "../common/StackedAreaChart";
 import StackedBarChart from "../common/StackedBarChart";
-import SectorDetails from "../sections/SectorDetails";
+// import SectorDetails from "../sections/SectorDetails";
 import { BASE } from "../../data/baseData";
 import { colors, demandColors, electricityColors } from "../../data/colors";
 import { formatNumber, fromText, timesText } from "../../utils/format";
@@ -14,7 +14,8 @@ const DemandTab = ({ result, levels }) => {
   const industryStart = (BASE.demand.Industry[0] / demandTotal[0]) * 100;
   const perPersonStart = (electricityTotal[0] * 1000) / BASE.pop[0];
   const perPersonEnd = (electricityTotal[last] * 1000) / BASE.pop[last];
-  const growth = (series) => (Math.pow(series[last] / series[0], 1 / 29) - 1) * 100;
+  // const growth = (series) => (Math.pow(series[last] / series[0], 1 / 29) - 1) * 100;
+  /*
   const rows = Object.keys(demand).map((sector) => ({ sector, series: demand[sector] }));
   const columns = [
     { key: "sector", label: "Sector" },
@@ -25,6 +26,7 @@ const DemandTab = ({ result, levels }) => {
     { key: "share", label: "Share in 2050", render: (row) => `${formatNumber((row.series[last] / demandTotal[last]) * 100)}%` }
   ];
   const footer = { sector: "Total", start: formatNumber(demandTotal[0], 1), mid: formatNumber(demandTotal[3], 1), end: formatNumber(demandTotal[last], 1), growth: `+${formatNumber(growth(demandTotal), 1)}%`, share: "100%" };
+  */
   return (
     <>
       <div className="stat_grid">
@@ -40,10 +42,13 @@ const DemandTab = ({ result, levels }) => {
         <ChartCard title="Electricity demand" subtitle="By consumer category" unit="TWh / year">
           <StackedBarChart series={electricity} colorMap={electricityColors} unit="TWh" />
         </ChartCard>
-        <SectorDetails levels={levels} />
-        <ChartCard title="Sector growth, 2021 to 2050" subtitle="Energy demand on the current pathway" unit="TWh" wide>
+        {/* Passenger km per person */}
+        {/* <SectorDetails levels={levels} /> */}
+
+        {/* Sector growth, 2021 to 2050 */}
+        {/* <ChartCard title="Sector growth, 2021 to 2050" subtitle="Energy demand on the current pathway" unit="TWh" wide>
           <DataTable columns={columns} rows={rows} footer={footer} />
-        </ChartCard>
+        </ChartCard> */}
       </div>
     </>
   );
