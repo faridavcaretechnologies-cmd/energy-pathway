@@ -26,26 +26,55 @@ const buildBody = (levels, gdpCase) => {
   return {
     scenario: GDP_SCENARIO_ID[gdpCase] || (Number(gdpCase) === 2 ? 2 : 1),
     level: scenarioLevel,
+    year: 2050,
     levels: {
-      passengerDemand: levels[34] ?? 4,
-      passengerMode: levels[35] ?? 4,
-      publicPrivate: levels[36] ?? 4,
-      fuelShare: levels[37] ?? 4,
-      freightDemand: levels[39] ?? 4,
-      freightMode: levels[40] ?? 4,
-      agricultureDemand: levels[51] ?? 4,
-      agricultureFuelMix: levels[52] ?? 4,
-      residentialUrbanPlanning: levels[41] ?? 3,
-      residentialSmartShare: levels[42] ?? 4,
-      residentialEfficiency: levels[43] ?? 4,
+      gridReliability: 2,
+      passengerDemand: levels[34] ?? 1,
+      passengerMode: levels[35] ?? 1,
+      publicPrivate: levels[36] ?? 1,
+      fuelShare: levels[37] ?? 1,
+      freightDemand: levels[39] ?? 1,
+      freightMode: levels[40] ?? 1,
+      residentialUrbanPlanning: levels[41] ?? 1,
+      residentialSmartShare: levels[42] ?? 1,
+      residentialEfficiency: levels[43] ?? 1,
       commercialSmartShare: 0,
       commercialEfficiency: 0,
       solarWaterHeater: levels[19] ?? 1,
-      industryEfficiency: levels[46] ?? 4,
-      industryCementFuel: levels[47] ?? 4,
-      industrySteelFuel: levels[48] ?? 5,
-      cookingFuelMix: levels[49] ?? 4,
-      temperatureRise: levels[50] ?? 2
+      temperatureRise: levels[50] ?? 1,
+      industryEfficiency: levels[46] ?? 1,
+      industryCementFuel: levels[47] ?? 1,
+      industrySteelFuel: levels[48] ?? 1,
+      agricultureDemand: levels[51] ?? 1,
+      agricultureFuelMix: levels[52] ?? 1,
+      cookingFuelMix: levels[49] ?? 1,
+      gasPowerStations: levels[5] ?? 1,
+      coalPowerStations: levels[6] ?? 1,
+      coalEfficiency: levels[7] ?? 1,
+      ccsTechnology: levels[9] ?? 1,
+      ccsPowerStations: levels[9] ?? 1,
+      ccsFuelMix: 1,
+      nuclear: levels[11] ?? 1,
+      largeHydro: levels[12] ?? 1,
+      solarPV: levels[13] ?? 1,
+      concentratedSolar: 1,
+      onshoreWind: levels[15] ?? 1,
+      offshoreWind: levels[16] ?? 1,
+      smallHydro: levels[17] ?? 1,
+      rooftopSolar: levels[18] ?? 1,
+      electricityTrade: 1,
+      landUse: 1,
+      biomassResidueProduction: levels[22] ?? 1,
+      biomassResidueUse: levels[23] ?? 1,
+      biofuelProduction: levels[24] ?? 1,
+      algaeBiofuel: levels[25] ?? 1,
+      wasteToEnergy: levels[26] ?? 1,
+      hydrogenProduction: levels[27] ?? 1,
+      domesticGasProduction: 1,
+      domesticCoalProduction: 1,
+      domesticOilProduction: 1,
+      transmissionDistributionLosses: levels[55] ?? 1,
+      energyStorage: levels[56] ?? 1
     }
   };
 };
@@ -121,7 +150,22 @@ const applyApi = (local, api) => {
     demand.Industry[i] + demand.Transport[i] + demand.Buildings[i] + demand.Agriculture[i] + demand.Cooking[i]
   );
 
-  const supply = rows[0]?.supply ? {
+  const row2050 = rawRows.find((r) => r.year === 2050) || rawRows[rawRows.length - 1];
+  const hasSupplyBalance = Boolean(row2050?.supplyBalance);
+
+  const supply = hasSupplyBalance && rawRows.length === YEARS.length ? {
+    coal: col((r) => r.supplyBalance?.coal ?? 0),
+    oil: col((r) => r.supplyBalance?.oil ?? 0),
+    gas: col((r) => r.supplyBalance?.gas ?? 0),
+    bio: col((r) => r.supplyBalance?.bio ?? 0),
+    clean: col((r) => r.supplyBalance?.clean ?? 0)
+  } : hasSupplyBalance ? {
+    coal: YEARS.map((_, i) => local.supply.coal[0] + (row2050.supplyBalance.coal - local.supply.coal[0]) * ((YEARS[i] - 2021) / 29)),
+    oil: YEARS.map((_, i) => local.supply.oil[0] + (row2050.supplyBalance.oil - local.supply.oil[0]) * ((YEARS[i] - 2021) / 29)),
+    gas: YEARS.map((_, i) => local.supply.gas[0] + (row2050.supplyBalance.gas - local.supply.gas[0]) * ((YEARS[i] - 2021) / 29)),
+    bio: YEARS.map((_, i) => local.supply.bio[0] + (row2050.supplyBalance.bio - local.supply.bio[0]) * ((YEARS[i] - 2021) / 29)),
+    clean: YEARS.map((_, i) => local.supply.clean[0] + (row2050.supplyBalance.clean - local.supply.clean[0]) * ((YEARS[i] - 2021) / 29))
+  } : rows[0]?.supply ? {
     coal: col((r) => r.supply.Coal || 0),
     oil: col((r) => r.supply.Oil || 0),
     gas: col((r) => r.supply.Gas || 0),
@@ -129,8 +173,8 @@ const applyApi = (local, api) => {
     clean: col((r) => r.supply.Clean || 0)
   } : local.supply;
 
-  const supplyTotal = rows[0]?.supply
-    ? rows.map((_, i) => supply.coal[i] + supply.oil[i] + supply.gas[i] + supply.bio[i] + supply.clean[i])
+  const supplyTotal = hasSupplyBalance || rows[0]?.supply
+    ? YEARS.map((_, i) => supply.coal[i] + supply.oil[i] + supply.gas[i] + supply.bio[i] + supply.clean[i])
     : local.supplyTotal;
 
   const emissions = rows[0]?.emissionsMtCO2e != null
