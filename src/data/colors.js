@@ -34,4 +34,13 @@ export const supplyColors = {
   "Biomass and waste": colors.bio,
   "Solar, wind, hydro, nuclear": colors.clean
 };
-export const cleanColors = { Solar: colors.clean, Nuclear: colors.nuclear, Hydro: colors.hydro, Wind: colors.wind };
+export const cleanColors = {
+  Solar: colors.clean,
+  solar: colors.clean,
+  Nuclear: colors.nuclear,
+  nuclear: colors.nuclear,
+  Hydro: colors.hydro,
+  hydro: colors.hydro,
+  Wind: colors.wind,
+  wind: colors.wind
+};

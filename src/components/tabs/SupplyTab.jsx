@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+// import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import StatCard from "../common/StatCard";
 import ChartCard from "../common/ChartCard";
-import ChartTooltip from "../common/ChartTooltip";
+// import ChartTooltip from "../common/ChartTooltip";
 import StackedAreaChart from "../common/StackedAreaChart";
 import StackedBarChart from "../common/StackedBarChart";
 import LevelLineChart from "../common/LevelLineChart";
 import StaticLineChart from "../common/StaticLineChart";
-import { axisProps } from "../common/chartTheme";
+// import { axisProps } from "../common/chartTheme";
 // import { BASE, YEARS } from "../../data/baseData";
 import { LEVEL_DATA } from "../../data/levelData";
 // import { supplyViews } from "../../data/sectorViews";
@@ -15,7 +15,7 @@ import { cleanColors, colors, supplyColors } from "../../data/colors";
 import { formatNumber, timesText } from "../../utils/format";
 const SupplyTab = ({ result, levels }) => {
   const [view] = useState("supply");
-  const { supply, supplyTotal, cleanSources, capacity } = result;
+  const { supply, supplyTotal, cleanSources } = result;
   const last = supplyTotal.length - 1;
   const supplySeries = {
     "Renewable & clean energy": supply.clean,
@@ -34,7 +34,7 @@ const SupplyTab = ({ result, levels }) => {
     unit = levelData.unit;
     subtitle = levelData.static ? "Excel saved setting. Does not change with the levers" : selected ? `By ambition level. Solid line = Level ${selected}, your current lever setting` : "By ambition level. Not linked to a lever; Level 2 shown solid";
   }
-  const totalCapacity = capacity.reduce((total, item) => total + item.value, 0);
+  // const totalCapacity = capacity ? capacity.reduce((total, item) => total + item.value, 0) : 0;
   /*
   const picker = (
     <div className="view_picker">
@@ -63,7 +63,8 @@ const SupplyTab = ({ result, levels }) => {
           {levelData && levelData.static && <StaticLineChart data={levelData} />}
           {levelData && !levelData.static && <LevelLineChart data={levelData} selected={selected} />}
         </ChartCard>
-        <ChartCard title="Power capacity in 2050" subtitle={`Installed capacity, ${formatNumber(totalCapacity)} GW in total`} unit="GW">
+        {/* Power capacity in 2050 */}
+        {/* <ChartCard title="Power capacity in 2050" subtitle={`Installed capacity, ${formatNumber(totalCapacity)} GW in total`} unit="GW">
           <div className="chart_box lg:h-[356px]">
             <ResponsiveContainer>
               <BarChart data={capacity} layout="vertical" margin={{ top: 4, right: 16, left: 20, bottom: 0 }}>
@@ -77,7 +78,7 @@ const SupplyTab = ({ result, levels }) => {
               </BarChart>
             </ResponsiveContainer>
           </div>
-        </ChartCard>
+        </ChartCard> */}
         {/* Renewable share of electricity */}
         {/* <ChartCard title="Renewable share of electricity" subtitle="As reported by the model" unit="%">
           <div className="chart_box">

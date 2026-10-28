@@ -6,7 +6,7 @@ import SupplyTab from "../components/tabs/SupplyTab";
 import EmissionsTab from "../components/tabs/EmissionsTab";
 import { allLevers, levelsFor } from "../data/levers";
 import { matchScenario, runModel } from "../data/model";
-import { YEARS } from "../data/baseData";
+import { BASE, YEARS } from "../data/baseData";
 
 // In dev, src/setupProxy.js forwards this to http://82.112.234.108:3005
 const API_URL = "/api/energy-demand";
@@ -214,6 +214,39 @@ const applyApi = (local, api) => {
         electricity.Industry[i] + electricity.Residential[i] + electricity.Commercial[i] + electricity.Agriculture[i] + electricity.Others[i]
       );
 
+  const sb = row2050?.supplyBalance;
+  const hasCleanBreakdown = Boolean(
+    sb && (sb.solar != null || sb.nuclear != null || sb.wind != null || sb.hydro != null)
+  );
+
+  const cleanSources = hasCleanBreakdown ? {
+    Solar: YEARS.map((_, i) => {
+      const start = local.cleanSources?.Solar?.[0] ?? BASE.cleanSrc.Solar[0];
+      const end = Number(sb.solar ?? sb.Solar ?? 91);
+      return start + (end - start) * ((YEARS[i] - 2021) / 29);
+    }),
+    Nuclear: YEARS.map((_, i) => {
+      const start = local.cleanSources?.Nuclear?.[0] ?? BASE.cleanSrc.Nuclear[0];
+      const end = Number(sb.nuclear ?? sb.Nuclear ?? 69);
+      return start + (end - start) * ((YEARS[i] - 2021) / 29);
+    }),
+    Hydro: YEARS.map((_, i) => {
+      const start = local.cleanSources?.Hydro?.[0] ?? BASE.cleanSrc.Hydro[0];
+      const end = Number(sb.hydro ?? sb.Hydro ?? 9);
+      return start + (end - start) * ((YEARS[i] - 2021) / 29);
+    }),
+    Wind: YEARS.map((_, i) => {
+      const start = local.cleanSources?.Wind?.[0] ?? BASE.cleanSrc.Wind[0];
+      const end = Number(sb.wind ?? sb.Wind ?? 9);
+      return start + (end - start) * ((YEARS[i] - 2021) / 29);
+    })
+  } : hasSupplyBalance ? {
+    Solar: YEARS.map((_, i) => (local.cleanSources?.Solar?.[i] ?? BASE.cleanSrc.Solar[i]) * (supply.clean[i] / (local.supply.clean[i] || 1))),
+    Nuclear: YEARS.map((_, i) => (local.cleanSources?.Nuclear?.[i] ?? BASE.cleanSrc.Nuclear[i]) * (supply.clean[i] / (local.supply.clean[i] || 1))),
+    Hydro: YEARS.map((_, i) => (local.cleanSources?.Hydro?.[i] ?? BASE.cleanSrc.Hydro[i]) * (supply.clean[i] / (local.supply.clean[i] || 1))),
+    Wind: YEARS.map((_, i) => (local.cleanSources?.Wind?.[i] ?? BASE.cleanSrc.Wind[i]) * (supply.clean[i] / (local.supply.clean[i] || 1)))
+  } : local.cleanSources;
+
   return {
     ...local,
     demand,
@@ -222,6 +255,7 @@ const applyApi = (local, api) => {
     electricityTotal,
     supply,
     supplyTotal,
+    cleanSources,
     emissions,
     emissionsPerPerson: rows.map((r, i) => emissions[i] / ((r.population || local.population?.[i] || 85e6) / 1e6)),
     cleanShare: supply.clean.map((v, i) => (v / (supplyTotal[i] || 1)) * 100),
