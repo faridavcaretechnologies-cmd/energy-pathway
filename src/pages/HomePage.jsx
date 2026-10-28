@@ -26,7 +26,6 @@ const buildBody = (levels, gdpCase) => {
   return {
     scenario: GDP_SCENARIO_ID[gdpCase] || (Number(gdpCase) === 2 ? 2 : 1),
     level: scenarioLevel,
-    year: 2050,
     levels: {
       gridReliability: 2,
       passengerDemand: levels[34] ?? 1,
@@ -219,7 +218,12 @@ const applyApi = (local, api) => {
     sb && (sb.solar != null || sb.nuclear != null || sb.wind != null || sb.hydro != null)
   );
 
-  const cleanSources = hasCleanBreakdown ? {
+  const cleanSources = hasCleanBreakdown && rawRows.length === YEARS.length ? {
+    Solar: col((r) => r.supplyBalance?.solar ?? r.supplyBalance?.Solar ?? 0),
+    Nuclear: col((r) => r.supplyBalance?.nuclear ?? r.supplyBalance?.Nuclear ?? 0),
+    Hydro: col((r) => r.supplyBalance?.hydro ?? r.supplyBalance?.Hydro ?? 0),
+    Wind: col((r) => r.supplyBalance?.wind ?? r.supplyBalance?.Wind ?? 0)
+  } : hasCleanBreakdown ? {
     Solar: YEARS.map((_, i) => {
       const start = local.cleanSources?.Solar?.[0] ?? BASE.cleanSrc.Solar[0];
       const end = Number(sb.solar ?? sb.Solar ?? 91);
