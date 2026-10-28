@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import StatCard from "../common/StatCard";
 import ChartCard from "../common/ChartCard";
 import ChartTooltip from "../common/ChartTooltip";
@@ -7,16 +7,15 @@ import StackedAreaChart from "../common/StackedAreaChart";
 import StackedBarChart from "../common/StackedBarChart";
 import LevelLineChart from "../common/LevelLineChart";
 import StaticLineChart from "../common/StaticLineChart";
-import { axisProps, chartMargin, gridProps } from "../common/chartTheme";
-// import { BASE } from "../../data/baseData";
-import { YEARS } from "../../data/baseData";
+import { axisProps } from "../common/chartTheme";
+// import { BASE, YEARS } from "../../data/baseData";
 import { LEVEL_DATA } from "../../data/levelData";
 // import { supplyViews } from "../../data/sectorViews";
 import { cleanColors, colors, supplyColors } from "../../data/colors";
 import { formatNumber, timesText } from "../../utils/format";
 const SupplyTab = ({ result, levels }) => {
   const [view] = useState("supply");
-  const { supply, supplyTotal, cleanSources, capacity, renewableShare } = result;
+  const { supply, supplyTotal, cleanSources, capacity } = result;
   const last = supplyTotal.length - 1;
   const supplySeries = {
     "Renewable & clean energy": supply.clean,
@@ -79,7 +78,8 @@ const SupplyTab = ({ result, levels }) => {
             </ResponsiveContainer>
           </div>
         </ChartCard>
-        <ChartCard title="Renewable share of electricity" subtitle="As reported by the model" unit="%">
+        {/* Renewable share of electricity */}
+        {/* <ChartCard title="Renewable share of electricity" subtitle="As reported by the model" unit="%">
           <div className="chart_box">
             <ResponsiveContainer>
               <LineChart data={YEARS.map((year, i) => ({ year, share: renewableShare[i] }))} margin={chartMargin}>
@@ -91,7 +91,7 @@ const SupplyTab = ({ result, levels }) => {
               </LineChart>
             </ResponsiveContainer>
           </div>
-        </ChartCard>
+        </ChartCard> */}
         <ChartCard title="Clean sources in primary supply" subtitle="Solar, wind, hydro and nuclear" unit="TWh / year">
           <StackedBarChart series={cleanSources} colorMap={cleanColors} unit="TWh" />
         </ChartCard>
