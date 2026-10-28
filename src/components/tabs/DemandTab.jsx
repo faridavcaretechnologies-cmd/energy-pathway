@@ -4,16 +4,16 @@ import ChartCard from "../common/ChartCard";
 import StackedAreaChart from "../common/StackedAreaChart";
 import StackedBarChart from "../common/StackedBarChart";
 // import SectorDetails from "../sections/SectorDetails";
-import { BASE } from "../../data/baseData";
+// import { BASE } from "../../data/baseData";
 import { colors, demandColors, electricityColors } from "../../data/colors";
-import { formatNumber, fromText, timesText } from "../../utils/format";
+import { formatNumber, timesText } from "../../utils/format";
 const DemandTab = ({ result, levels }) => {
   const { demand, demandTotal, electricity, electricityTotal } = result;
   const last = demandTotal.length - 1;
-  const industryShare = (demand.Industry[last] / demandTotal[last]) * 100;
-  const industryStart = (BASE.demand.Industry[0] / demandTotal[0]) * 100;
-  const perPersonStart = (electricityTotal[0] * 1000) / BASE.pop[0];
-  const perPersonEnd = (electricityTotal[last] * 1000) / BASE.pop[last];
+  // const industryShare = (demand.Industry[last] / demandTotal[last]) * 100;
+  // const industryStart = (BASE.demand.Industry[0] / demandTotal[0]) * 100;
+  // const perPersonStart = (electricityTotal[0] * 1000) / BASE.pop[0];
+  // const perPersonEnd = (electricityTotal[last] * 1000) / BASE.pop[last];
   // const growth = (series) => (Math.pow(series[last] / series[0], 1 / 29) - 1) * 100;
   /*
   const rows = Object.keys(demand).map((sector) => ({ sector, series: demand[sector] }));
@@ -32,8 +32,8 @@ const DemandTab = ({ result, levels }) => {
       <div className="stat_grid">
         <StatCard label="Energy demand in 2050" value={formatNumber(demandTotal[last])} unit="TWh" note={timesText(demandTotal)} color={colors.green} />
         <StatCard label="Electricity demand in 2050" value={formatNumber(electricityTotal[last])} unit="TWh" note={timesText(electricityTotal)} color={colors.blue} />
-        <StatCard label="Industry share of demand" value={formatNumber(industryShare)} unit="%" note={fromText(industryStart, industryShare, "%")} color={colors.orange} />
-        <StatCard label="Electricity per person" value={formatNumber(perPersonEnd)} unit="kWh" note={fromText(perPersonStart, perPersonEnd, " kWh")} color={colors.violet} />
+        {/* <StatCard label="Industry share of demand" value={formatNumber(industryShare)} unit="%" note={fromText(industryStart, industryShare, "%")} color={colors.orange} />
+        <StatCard label="Electricity per person" value={formatNumber(perPersonEnd)} unit="kWh" note={fromText(perPersonStart, perPersonEnd, " kWh")} color={colors.violet} /> */}
       </div>
       <div className="content_grid">
         <ChartCard title="Energy demand by sector" subtitle="Final energy use" unit="TWh / year">
