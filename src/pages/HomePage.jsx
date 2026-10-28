@@ -130,7 +130,9 @@ const applyApi = (local, api) => {
             agriculture: interp(prev.electricityDemand.agriculture, next.electricityDemand.agriculture),
             other: interp(prev.electricityDemand.other ?? prev.electricityDemand.Others, next.electricityDemand.other ?? next.electricityDemand.Others),
             total: interp(prev.electricityDemand.total, next.electricityDemand.total)
-          } : (prev.electricityDemand || next.electricityDemand)
+          } : (prev.electricityDemand || next.electricityDemand),
+          totalEmissions: interp(prev.totalEmissions ?? prev.emissionsMtCO2e ?? prev.emissions, next.totalEmissions ?? next.emissionsMtCO2e ?? next.emissions),
+          perCapitaEmissions: interp(prev.perCapitaEmissions, next.perCapitaEmissions)
         };
       });
 
@@ -176,9 +178,27 @@ const applyApi = (local, api) => {
     ? YEARS.map((_, i) => supply.coal[i] + supply.oil[i] + supply.gas[i] + supply.bio[i] + supply.clean[i])
     : local.supplyTotal;
 
-  const emissions = rows[0]?.emissionsMtCO2e != null
+  const hasTotalEmissions = Boolean(
+    rows[0]?.totalEmissions != null || rows[0]?.emissionsMtCO2e != null || rows[0]?.emissions != null
+  );
+  const emissions = hasTotalEmissions && rawRows.length === YEARS.length
+    ? col((r) => r.totalEmissions ?? r.emissionsMtCO2e ?? r.emissions ?? 0)
+    : row2050?.totalEmissions != null
+    ? YEARS.map((_, i) => local.emissions[0] + (row2050.totalEmissions - local.emissions[0]) * ((YEARS[i] - 2021) / 29))
+    : rows[0]?.emissionsMtCO2e != null
     ? col((r) => r.emissionsMtCO2e)
     : local.emissions;
+
+  const hasPerCapitaEmissions = Boolean(rows[0]?.perCapitaEmissions != null);
+  const emissionsPerPerson = hasPerCapitaEmissions && rawRows.length === YEARS.length
+    ? col((r) => r.perCapitaEmissions ?? 0)
+    : row2050?.perCapitaEmissions != null
+    ? YEARS.map((_, i) => {
+        const start = local.emissionsPerPerson?.[0] ?? (local.emissions[0] / (BASE.pop[0] || 85));
+        const end = row2050.perCapitaEmissions;
+        return start + (end - start) * ((YEARS[i] - 2021) / 29);
+      })
+    : rows.map((r, i) => (r.perCapitaEmissions != null ? r.perCapitaEmissions : emissions[i] / (BASE.pop[i] || 85)));
 
   const hasElecDemand = rows[0]?.electricityDemand != null;
   const electricity = hasElecDemand ? {
@@ -261,7 +281,7 @@ const applyApi = (local, api) => {
     supplyTotal,
     cleanSources,
     emissions,
-    emissionsPerPerson: rows.map((r, i) => emissions[i] / ((r.population || local.population?.[i] || 85e6) / 1e6)),
+    emissionsPerPerson,
     cleanShare: supply.clean.map((v, i) => (v / (supplyTotal[i] || 1)) * 100),
     coalShare: supply.coal.map((v, i) => (v / (supplyTotal[i] || 1)) * 100)
   };
