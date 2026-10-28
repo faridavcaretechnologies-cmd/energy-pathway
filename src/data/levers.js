@@ -226,8 +226,8 @@ export const demandGroups = [
         "name": "Cement fuel switching",
         "levels": {
           "s1": 1,
-          "bau": 1,
-          "s3": 1,
+          "bau": 2,
+          "s3": 3,
           "s4": 4,
           "saved": 2
         },
@@ -243,8 +243,8 @@ export const demandGroups = [
         "name": "Iron and steel fuel switching",
         "levels": {
           "s1": 1,
-          "bau": 1,
-          "s3": 1,
+          "bau": 2,
+          "s3": 3,
           "s4": 4,
           "saved": 2
         },
@@ -307,8 +307,8 @@ export const demandGroups = [
         "name": "Temperature Rise",
         "levels": {
           "s1": 1,
-          "bau": 1,
-          "s3": 1,
+          "bau": 2,
+          "s3": 3,
           "s4": 3,
           "saved": 1
         },
@@ -739,18 +739,22 @@ export const supplyGroups = [
 
 export const leverGroups = [...demandGroups, ...supplyGroups];
 export const allLevers = leverGroups.flatMap((group) => group.levers);
+const SCENARIO_LEVEL_MAP = { s1: 1, bau: 2, s3: 3, s4: 4, 1: 1, 2: 2, 3: 3, 4: 4 };
 export const levelsFor = (key) => {
-  if (key === "s4") {
+  const targetLvl = SCENARIO_LEVEL_MAP[key];
+  if (targetLvl != null) {
     return Object.fromEntries(
       allLevers.map((lever) => {
         const count = lever.desc ? lever.desc.length : 4;
-        let lvl = 4;
-        if (count === 3) lvl = 3;
-        else if (count >= 4) lvl = 4;
-        else lvl = Math.min(4, count);
+        let lvl = targetLvl;
+        if (targetLvl >= 4) {
+          lvl = count === 3 ? 3 : Math.min(4, count);
+        } else {
+          lvl = Math.min(targetLvl, count);
+        }
         return [lever.id, lvl];
       })
     );
   }
-  return Object.fromEntries(allLevers.map((lever) => [lever.id, lever.levels[key]]));
+  return Object.fromEntries(allLevers.map((lever) => [lever.id, lever.levels?.[key] ?? 2]));
 };
