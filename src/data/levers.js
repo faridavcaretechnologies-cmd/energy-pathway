@@ -739,22 +739,42 @@ export const supplyGroups = [
 
 export const leverGroups = [...demandGroups, ...supplyGroups];
 export const allLevers = leverGroups.flatMap((group) => group.levers);
-const SCENARIO_LEVEL_MAP = { s1: 1, bau: 2, s3: 3, s4: 4, 1: 1, 2: 2, 3: 3, 4: 4 };
+const KEY_TO_LEVEL = {
+  s1: 1,
+  1: 1,
+  bau: 2,
+  2: 2,
+  s3: 3,
+  3: 3,
+  s4: 4,
+  4: 4
+};
+
 export const levelsFor = (key) => {
-  const targetLvl = SCENARIO_LEVEL_MAP[key];
-  if (targetLvl != null) {
+  const target = KEY_TO_LEVEL[key];
+  if (target != null) {
     return Object.fromEntries(
       allLevers.map((lever) => {
+        if (lever.id === 44 || lever.id === 45) {
+          return [lever.id, 0];
+        }
         const count = lever.desc ? lever.desc.length : 4;
-        let lvl = targetLvl;
-        if (targetLvl >= 4) {
-          lvl = count === 3 ? 3 : Math.min(4, count);
+        let lvl = target;
+        if (count === 3) {
+          lvl = Math.min(target, 3);
+        } else if (count >= 4) {
+          lvl = Math.min(target, 4);
         } else {
-          lvl = Math.min(targetLvl, count);
+          lvl = Math.min(target, count);
         }
         return [lever.id, lvl];
       })
     );
   }
-  return Object.fromEntries(allLevers.map((lever) => [lever.id, lever.levels?.[key] ?? 2]));
+  return Object.fromEntries(
+    allLevers.map((lever) => [
+      lever.id,
+      lever.id === 44 || lever.id === 45 ? 0 : lever.levels?.[key] ?? lever.levels?.bau ?? 2
+    ])
+  );
 };
