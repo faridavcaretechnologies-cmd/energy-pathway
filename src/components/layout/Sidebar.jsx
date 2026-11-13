@@ -25,7 +25,7 @@ const Sidebar = ({ isOpen, levels, gdpCase, scenarioKey, changedCount, onLeverCh
               ))}
             </div>
             <p className="mt-[8px] text-[12px] text-[#5F6F7A]">
-              {Number(gdpCase) === 1 ? "Level 1: medium growth path" : "Level 2: high growth path"}
+              {Number(gdpCase) === 1 ? "Level 1: High growth path" : "Level 2: low growth path"}
             </p>
           </div>
         </div>
