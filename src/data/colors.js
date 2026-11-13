@@ -11,7 +11,8 @@ export const colors = {
   oil: "#9A6B3F",
   gas: "#7FA2C4",
   bio: "#65A30D",
-  clean: "#EAB308",
+  clean: "#16A34A", // Vibrant Green for Renewable & Clean Energy
+  solar: "#F59E0B", // Radiant Amber/Gold for Solar
   nuclear: "#7C3AED",
   hydro: "#0284C7",
   wind: "#0D9488"
@@ -35,8 +36,8 @@ export const supplyColors = {
   "Solar, wind, hydro, nuclear": colors.clean
 };
 export const cleanColors = {
-  Solar: colors.clean,
-  solar: colors.clean,
+  Solar: colors.solar,
+  solar: colors.solar,
   Nuclear: colors.nuclear,
   nuclear: colors.nuclear,
   Hydro: colors.hydro,

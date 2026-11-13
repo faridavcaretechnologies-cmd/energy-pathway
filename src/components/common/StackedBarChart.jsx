@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Bar, BarChart, CartesianGrid, LabelList, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import ChartTooltip from "./ChartTooltip";
 import { InteractiveLegend } from "./ChartLegend";
 import { axisProps, chartMargin, gridProps } from "./chartTheme";
@@ -8,6 +8,7 @@ import { formatNumber } from "../../utils/format";
 
 const StackedBarChart = ({ series, colorMap, unit, showTotal = false }) => {
   const [hiddenKeys, setHiddenKeys] = useState([]);
+  const [hoveredKey, setHoveredKey] = useState(null);
 
   // Automatically stack downward / least-growing categories at the bottom (baseline 0)
   // and upward / fastest-growing categories on top
@@ -58,10 +59,22 @@ const StackedBarChart = ({ series, colorMap, unit, showTotal = false }) => {
           <CartesianGrid {...gridProps} />
           <XAxis dataKey="year" {...axisProps} />
           <YAxis {...axisProps} />
-          <Tooltip content={<ChartTooltip unit={unit} />} cursor={{ fill: "#F4F6F8" }} />
-          <Legend content={<InteractiveLegend hiddenKeys={hiddenKeys} onToggle={toggleKey} />} />
+          <Tooltip content={<ChartTooltip unit={unit} hoveredKey={hoveredKey} />} cursor={{ fill: "#F4F6F8" }} />
+          <Legend
+            content={
+              <InteractiveLegend
+                hiddenKeys={hiddenKeys}
+                onToggle={toggleKey}
+                hoveredKey={hoveredKey}
+                onHover={(k) => setHoveredKey(k)}
+                onLeave={() => setHoveredKey(null)}
+              />
+            }
+          />
           {keys.map((key) => {
             const isTop = showTotal && key === topKey;
+            const isHovered = hoveredKey === key;
+            const isOtherHovered = hoveredKey !== null && !isHovered;
             return (
               <Bar
                 key={key}
@@ -71,7 +84,25 @@ const StackedBarChart = ({ series, colorMap, unit, showTotal = false }) => {
                 fill={colorMap[key]}
                 maxBarSize={34}
                 hide={hiddenKeys.includes(key)}
+                onMouseEnter={() => setHoveredKey(key)}
+                onMouseLeave={() => setHoveredKey(null)}
+                isAnimationActive={true}
+                animationDuration={600}
               >
+                {rows.map((entry, index) => (
+                  <Cell
+                    key={`cell-${key}-${index}`}
+                    fill={colorMap[key]}
+                    fillOpacity={isOtherHovered ? 0.35 : 1}
+                    stroke={isHovered ? "#ffffff" : "none"}
+                    strokeWidth={isHovered ? 2 : 0}
+                    style={{
+                      transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                      filter: isHovered ? "brightness(1.1) drop-shadow(0 2px 5px rgba(0,0,0,0.25))" : "none",
+                      cursor: "pointer"
+                    }}
+                  />
+                ))}
                 {isTop && (
                   <LabelList
                     dataKey="_total"

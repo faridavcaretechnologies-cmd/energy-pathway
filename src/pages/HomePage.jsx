@@ -4,6 +4,7 @@ import Sidebar from "../components/layout/Sidebar";
 import DemandTab from "../components/tabs/DemandTab";
 import SupplyTab from "../components/tabs/SupplyTab";
 import EmissionsTab from "../components/tabs/EmissionsTab";
+import TestChartTab from "../components/tabs/TestChartTab";
 import { allLevers, levelsFor } from "../data/levers";
 import { matchScenario } from "../data/model";
 import { YEARS } from "../data/baseData";
@@ -406,6 +407,7 @@ const HomePage = () => {
           {activeTab === "demand" && <DemandTab result={result} levels={levels} />}
           {activeTab === "supply" && <SupplyTab result={result} levels={levels} />}
           {activeTab === "emissions" && <EmissionsTab result={result} bau={bau} levels={levels} gdpCase={gdpCase} scenarioKey={scenarioKey} />}
+          {activeTab === "test-chart" && <TestChartTab />}
         </div>
       </main>
     </div>

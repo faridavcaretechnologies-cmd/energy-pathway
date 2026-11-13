@@ -2,7 +2,8 @@ import { BoltIcon, DownloadIcon, MenuIcon, ResetIcon } from "../common/Icons";
 const tabs = [
   { id: "demand", label: "Demand" },
   { id: "supply", label: "Supply" },
-  { id: "emissions", label: "Emissions" }
+  { id: "emissions", label: "Emissions" },
+  { id: "test-chart", label: "Test Chart" }
 ];
 const Header = ({ activeTab, onTabChange, onToggleSidebar, onReset, changedCount, onDownloadExcel }) => (
   <header className="app_header">

@@ -7,6 +7,7 @@ import { YEARS } from "../../data/baseData";
 
 const StackedAreaChart = ({ series, colorMap, unit }) => {
   const [hiddenKeys, setHiddenKeys] = useState([]);
+  const [hoveredKey, setHoveredKey] = useState(null);
 
   // Automatically stack downward / least-growing categories at the bottom (baseline 0)
   // and upward / fastest-growing categories on top
@@ -43,21 +44,43 @@ const StackedAreaChart = ({ series, colorMap, unit }) => {
           <CartesianGrid {...gridProps} />
           <XAxis dataKey="year" {...axisProps} />
           <YAxis {...axisProps} />
-          <Tooltip content={<ChartTooltip unit={unit} />} />
-          <Legend content={<InteractiveLegend hiddenKeys={hiddenKeys} onToggle={toggleKey} />} />
-          {keys.map((key) => (
-            <Area
-              key={key}
-              type="monotone"
-              dataKey={key}
-              name={key}
-              stackId="stack"
-              stroke={colorMap[key]}
-              fill={colorMap[key]}
-              fillOpacity={0.8}
-              hide={hiddenKeys.includes(key)}
-            />
-          ))}
+          <Tooltip content={<ChartTooltip unit={unit} hoveredKey={hoveredKey} />} />
+          <Legend
+            content={
+              <InteractiveLegend
+                hiddenKeys={hiddenKeys}
+                onToggle={toggleKey}
+                hoveredKey={hoveredKey}
+                onHover={(k) => setHoveredKey(k)}
+                onLeave={() => setHoveredKey(null)}
+              />
+            }
+          />
+          {keys.map((key) => {
+            const isHovered = hoveredKey === key;
+            const isOtherHovered = hoveredKey !== null && !isHovered;
+            return (
+              <Area
+                key={key}
+                type="monotone"
+                dataKey={key}
+                name={key}
+                stackId="stack"
+                stroke={colorMap[key]}
+                strokeWidth={isHovered ? 3.5 : 1.5}
+                fill={colorMap[key]}
+                fillOpacity={isOtherHovered ? 0.25 : isHovered ? 0.95 : 0.8}
+                hide={hiddenKeys.includes(key)}
+                onMouseEnter={() => setHoveredKey(key)}
+                onMouseLeave={() => setHoveredKey(null)}
+                style={{
+                  transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                  filter: isHovered ? "drop-shadow(0 -2px 6px rgba(0,0,0,0.25))" : "none",
+                  cursor: "pointer"
+                }}
+              />
+            );
+          })}
         </AreaChart>
       </ResponsiveContainer>
     </div>
