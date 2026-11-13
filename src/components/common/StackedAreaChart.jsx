@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import ChartTooltip from "./ChartTooltip";
 import { InteractiveLegend } from "./ChartLegend";
@@ -7,8 +7,24 @@ import { YEARS } from "../../data/baseData";
 
 const StackedAreaChart = ({ series, colorMap, unit }) => {
   const [hiddenKeys, setHiddenKeys] = useState([]);
-  const keys = Object.keys(series);
-  const rows = YEARS.map((year, i) => ({ year, ...Object.fromEntries(keys.map((key) => [key, series[key][i]])) }));
+
+  // Automatically stack downward / least-growing categories at the bottom (baseline 0)
+  // and upward / fastest-growing categories on top
+  const keys = useMemo(() => {
+    const rawKeys = Object.keys(series);
+    return [...rawKeys].sort((a, b) => {
+      const aArr = series[a] || [];
+      const bArr = series[b] || [];
+      const aDelta = (Number(aArr[aArr.length - 1]) || 0) - (Number(aArr[0]) || 0);
+      const bDelta = (Number(bArr[bArr.length - 1]) || 0) - (Number(bArr[0]) || 0);
+      return aDelta - bDelta;
+    });
+  }, [series]);
+
+  const rows = YEARS.map((year, i) => ({
+    year,
+    ...Object.fromEntries(keys.map((key) => [key, series[key]?.[i] ?? 0]))
+  }));
 
   const toggleKey = (key, name) => {
     setHiddenKeys((prev) => {
