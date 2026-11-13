@@ -124,7 +124,7 @@ const EmissionsTab = ({ result, bau, levels, gdpCase, scenarioKey }) => {
 
       <div className="content_grid">
         {/* Total Emissions 2021–2050 (bar chart) */}
-        <ChartCard title="Total Emissions 2021–2050" unit="MtCO₂e">
+        <ChartCard title="Total Emissions" unit="MtCO₂e">
           <div className="chart_box">
             <ResponsiveContainer>
               <BarChart data={rows} margin={chartMargin}>
@@ -147,7 +147,7 @@ const EmissionsTab = ({ result, bau, levels, gdpCase, scenarioKey }) => {
         </ChartCard>
 
         {/* Per Capita Emissions 2021–2050 (line chart) */}
-        <ChartCard title="Per Capita Emissions 2021–2050" unit="tCO₂e / person">
+        <ChartCard title="Per Capita Emissions" unit="tCO₂e / person">
           <SimpleLines rows={rows} unit="tCO₂e" digits={2} lines={[{ key: "emissionsPerPerson", name: "Per Capita Emissions", color: colors.blue, width: 2.5 }]} />
         </ChartCard>
 

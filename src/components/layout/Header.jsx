@@ -1,10 +1,10 @@
-import { BoltIcon, MenuIcon, ResetIcon } from "../common/Icons";
+import { BoltIcon, DownloadIcon, MenuIcon, ResetIcon } from "../common/Icons";
 const tabs = [
   { id: "demand", label: "Demand" },
   { id: "supply", label: "Supply" },
   { id: "emissions", label: "Emissions" }
 ];
-const Header = ({ activeTab, onTabChange, onToggleSidebar, onReset, changedCount }) => (
+const Header = ({ activeTab, onTabChange, onToggleSidebar, onReset, changedCount, onDownloadExcel }) => (
   <header className="app_header">
     <button type="button" className="icon_button" onClick={onToggleSidebar} aria-label="Toggle sidebar">
       <MenuIcon />
@@ -23,6 +23,15 @@ const Header = ({ activeTab, onTabChange, onToggleSidebar, onReset, changedCount
         </button>
       ))}
     </nav>
+    <button
+      type="button"
+      className="outline_button hidden items-center gap-[6px] lg:flex"
+      onClick={onDownloadExcel}
+      title="Download Excel spreadsheet of all energy, supply, and emissions data"
+    >
+      <DownloadIcon />
+      Download Excel
+    </button>
     <a
       href="https://energy-pathways-admin-wqhj.vercel.app/login"
       target="_blank"

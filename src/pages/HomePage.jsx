@@ -7,6 +7,7 @@ import EmissionsTab from "../components/tabs/EmissionsTab";
 import { allLevers, levelsFor } from "../data/levers";
 import { matchScenario } from "../data/model";
 import { YEARS } from "../data/baseData";
+import { exportToExcel } from "../utils/exportExcel";
 
 // In dev, src/setupProxy.js forwards this to http://82.112.234.108:3005
 const API_URL = "/api/energy-demand";
@@ -390,7 +391,14 @@ const HomePage = () => {
   };
   return (
     <div className="min-h-screen">
-      <Header activeTab={activeTab} onTabChange={handleTabChange} onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} onReset={() => setLevels(levelsFor("bau"))} changedCount={changedCount} />
+      <Header
+        activeTab={activeTab}
+        onTabChange={handleTabChange}
+        onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+        onReset={() => setLevels(levelsFor("bau"))}
+        changedCount={changedCount}
+        onDownloadExcel={() => exportToExcel(result)}
+      />
       <Sidebar isOpen={sidebarOpen} levels={levels} gdpCase={gdpCase} scenarioKey={scenarioKey} changedCount={changedCount} onLeverChange={(id, level) => setLevels((current) => ({ ...current, [id]: level }))} onGdpChange={setGdpCase} onScenarioChange={(key) => setLevels(levelsFor(key))} onClose={() => setSidebarOpen(false)} />
       <main className={`main_content ${sidebarOpen ? "lg:pl-[360px]" : ""}`}>
         <ApiStatus status={status} error={error} />
