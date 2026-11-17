@@ -67,9 +67,9 @@ const StackedAreaChart = ({ series, colorMap, unit }) => {
                 name={key}
                 stackId="stack"
                 stroke={colorMap[key]}
-                strokeWidth={isHovered ? 3.5 : 1.5}
+                strokeWidth={isHovered ? 3 : 1.5}
                 fill={colorMap[key]}
-                fillOpacity={isOtherHovered ? 0.25 : isHovered ? 0.95 : 0.8}
+                fillOpacity={isOtherHovered ? 0.20 : isHovered ? 0.88 : 0.65}
                 hide={hiddenKeys.includes(key)}
                 onMouseEnter={() => setHoveredKey(key)}
                 onMouseLeave={() => setHoveredKey(null)}

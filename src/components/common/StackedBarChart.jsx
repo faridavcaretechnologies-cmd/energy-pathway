@@ -6,6 +6,24 @@ import { axisProps, chartMargin, gridProps } from "./chartTheme";
 import { YEARS } from "../../data/baseData";
 import { formatNumber } from "../../utils/format";
 
+const renderStackedTotalLabel = (props) => {
+  const { x, y, width, value } = props;
+  if (!value) return null;
+  return (
+    <text
+      x={x + width / 2}
+      y={y - 8}
+      fill="#1E293B"
+      textAnchor="middle"
+      fontSize={11}
+      fontWeight={700}
+      fontFamily="inherit"
+    >
+      {formatNumber(value)}
+    </text>
+  );
+};
+
 const StackedBarChart = ({ series, colorMap, unit, showTotal = false }) => {
   const [hiddenKeys, setHiddenKeys] = useState([]);
   const [hoveredKey, setHoveredKey] = useState(null);
@@ -50,7 +68,7 @@ const StackedBarChart = ({ series, colorMap, unit, showTotal = false }) => {
     });
   };
 
-  const margin = showTotal ? { ...chartMargin, top: 16 } : chartMargin;
+  const margin = showTotal ? { ...chartMargin, top: 28 } : chartMargin;
 
   return (
     <div className="chart_box">
@@ -58,7 +76,10 @@ const StackedBarChart = ({ series, colorMap, unit, showTotal = false }) => {
         <BarChart data={rows} margin={margin}>
           <CartesianGrid {...gridProps} />
           <XAxis dataKey="year" {...axisProps} />
-          <YAxis {...axisProps} />
+          <YAxis
+            {...axisProps}
+            domain={showTotal ? [0, (dataMax) => Math.ceil((dataMax * 1.15) / 100) * 100] : [0, "auto"]}
+          />
           <Tooltip content={<ChartTooltip unit={unit} hoveredKey={hoveredKey} />} cursor={{ fill: "#F4F6F8" }} />
           <Legend
             content={
@@ -93,12 +114,12 @@ const StackedBarChart = ({ series, colorMap, unit, showTotal = false }) => {
                   <Cell
                     key={`cell-${key}-${index}`}
                     fill={colorMap[key]}
-                    fillOpacity={isOtherHovered ? 0.35 : 1}
-                    stroke={isHovered ? "#ffffff" : "none"}
-                    strokeWidth={isHovered ? 2 : 0}
+                    fillOpacity={isOtherHovered ? 0.22 : isHovered ? 0.90 : 0.70}
+                    stroke={colorMap[key]}
+                    strokeWidth={isHovered ? 2 : 1}
                     style={{
                       transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
-                      filter: isHovered ? "brightness(1.1) drop-shadow(0 2px 5px rgba(0,0,0,0.25))" : "none",
+                      filter: isHovered ? "brightness(1.08) drop-shadow(0 2px 6px rgba(0,0,0,0.2))" : "none",
                       cursor: "pointer"
                     }}
                   />
@@ -106,9 +127,7 @@ const StackedBarChart = ({ series, colorMap, unit, showTotal = false }) => {
                 {isTop && (
                   <LabelList
                     dataKey="_total"
-                    position="top"
-                    formatter={(v) => (v ? formatNumber(v) : "")}
-                    style={{ fontSize: 10, fill: "#4A5866", fontWeight: 700 }}
+                    content={renderStackedTotalLabel}
                   />
                 )}
               </Bar>

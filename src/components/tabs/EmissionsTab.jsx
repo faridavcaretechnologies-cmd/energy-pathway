@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import StatCard from "../common/StatCard";
 import ChartCard from "../common/ChartCard";
 import ChartTooltip from "./../common/ChartTooltip";
@@ -137,10 +137,27 @@ const EmissionsTab = ({ result, bau, levels, gdpCase, scenarioKey }) => {
                   dataKey="current"
                   name="Total Emissions"
                   fill={colors.red}
+                  stroke="#B91C1C"
+                  strokeWidth={1.8}
                   radius={[5, 5, 0, 0]}
                   maxBarSize={34}
                   hide={hiddenEmissions.includes("current") || hiddenEmissions.includes("Total Emissions")}
-                />
+                >
+                  {rows.map((entry, index) => {
+                    const minOpacity = 0.20;
+                    const maxOpacity = 1.00;
+                    const opacity = minOpacity + (index / Math.max(1, rows.length - 1)) * (maxOpacity - minOpacity);
+                    return (
+                      <Cell
+                        key={`cell-emissions-${index}`}
+                        fill={colors.red}
+                        fillOpacity={opacity}
+                        stroke="#B91C1C"
+                        strokeWidth={1.8}
+                      />
+                    );
+                  })}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -1,25 +1,37 @@
 export const colors = {
-  green: "#16A34A",
-  blue: "#0284C7",
-  red: "#DC2626",
-  orange: "#EA580C",
-  violet: "#7C3AED",
-  lime: "#65A30D",
-  amber: "#CA8A04",
-  slate: "#475569",
-  coal: "#3F4A52",
-  oil: "#9A6B3F",
-  gas: "#7FA2C4",
-  bio: "#65A30D",
-  clean: "#16A34A", // Vibrant Green for Renewable & Clean Energy
-  solar: "#F59E0B", // Radiant Amber/Gold for Solar
-  nuclear: "#7C3AED",
-  hydro: "#0284C7",
-  wind: "#0D9488"
+  green: "#10B981", // Light clean emerald green
+  blue: "#38BDF8",  // Light sky blue
+  red: "#F43F5E",   // Light rose/red
+  orange: "#FB923C", // Light warm coral orange
+  violet: "#A78BFA", // Light soft lavender violet
+  lime: "#84CC16",  // Light fresh lime
+  amber: "#FBBF24", // Light warm gold amber
+  slate: "#94A3B8", // Light slate
+  coal: "#64748B",  // Soft slate coal (lightened from dark #3F4A52)
+  oil: "#D97706",   // Warm amber terracotta (lightened from dark brown #9A6B3F)
+  gas: "#60A5FA",   // Soft light sky blue (lightened from #7FA2C4)
+  bio: "#84CC16",   // Soft fresh lime
+  clean: "#10B981", // Vibrant clean emerald green
+  solar: "#FBBF24", // Light radiant gold
+  nuclear: "#A78BFA", // Soft lavender violet
+  hydro: "#38BDF8", // Soft light blue
+  wind: "#2DD4BF"   // Soft light teal
 };
-export const levelColors = ["#DC2626", "#64748B", "#0284C7", "#16A34A"];
-export const demandColors = { Industry: colors.orange, Transport: colors.violet, Buildings: colors.blue, Agriculture: colors.lime, Cooking: colors.amber };
-export const electricityColors = { Industry: colors.orange, Residential: colors.blue, Commercial: colors.violet, Agriculture: colors.lime, Others: colors.slate };
+export const levelColors = ["#F43F5E", "#94A3B8", "#38BDF8", "#10B981"];
+export const demandColors = {
+  Industry: colors.orange,
+  Transport: colors.violet,
+  Buildings: colors.blue,
+  Agriculture: colors.lime,
+  Cooking: colors.amber
+};
+export const electricityColors = {
+  Industry: colors.orange,
+  Residential: colors.blue,
+  Commercial: colors.violet,
+  Agriculture: colors.lime,
+  Others: colors.slate
+};
 export const supplyColors = {
   "Renewable & clean energy": colors.clean,
   "renewable & clean energy": colors.clean,

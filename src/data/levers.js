@@ -573,9 +573,8 @@ export const supplyGroups = [
     "color": "#16A34A",
     "levers": [
       {
-        "id": 6,
-        "name": "Coal power stations",
-        "note": "Higher level adds more coal",
+        "id": 5,
+        "name": "Gas Power Stations I.a",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -584,15 +583,60 @@ export const supplyGroups = [
           "saved": 2
         },
         "desc": [
-          "Cumulative capacity remains at 30 GW in 2050.",
-          "Assumes that coal based generation might receives support. Cumulative capacity becomes 37 GW in 2050.",
-          "A slight high growth scenario wherein Capacity addition grows rapidly and cumulative capacity reaches 45 GW in  2050.",
-          "A highly optimistic scenario where cumulative capacity becomes 52 GW in 2050."
-        ]
+          "New projects get added from 2030. Cumulative capacity becomes 0.71 GW in 2050.",
+          "A favourable scenario as new gas power projects get added from 2025. Gas power stations capacity reaches 0.629 GW in 2050.",
+          "Assumes a higher growth in gas generation. Gas power stations capacity reaches 0.557 GW in 2050.",
+          "A highly optimistic scenario where fuel availability might not be an issue. Cumulative capacity of gas based power stations become 0.493 GW in 2050."
+        ],
+        "scenarioDesc": {
+          1: [
+            "New projects get added from 2030. Cumulative capacity becomes 0.71 GW in 2050.",
+            "A favourable scenario as new gas power projects get added from 2025. Gas power stations capacity reaches 0.629 GW in 2050.",
+            "Assumes a higher growth in gas generation. Gas power stations capacity reaches 0.557 GW in 2050.",
+            "A highly optimistic scenario where fuel availability might not be an issue. Cumulative capacity of gas based power stations become 0.493 GW in 2050."
+          ],
+          2: [
+            "New projects get added from 2030. Cumulative capacity becomes 0.71 GW in 2050.",
+            "A favourable scenario as new gas power projects get added from 2025. Gas power stations capacity reaches 0.629 GW in 2050.",
+            "Assumes a higher growth in gas generation. Gas power stations capacity reaches 0.557 GW in 2050.",
+            "A highly optimistic scenario where fuel availability might not be an issue. Cumulative capacity of gas based power stations become 0.493 GW in 2050."
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "name": "Coal Power Stations I.b",
+        "levels": {
+          "s1": 1,
+          "bau": 2,
+          "s3": 3,
+          "s4": 4,
+          "saved": 2
+        },
+        "desc": [
+          "Cumulative capacity becomes 66.61 GW in 2050.",
+          "Assumes that coal based generation might receives support. Cumulative capacity becomes 52.02 GW in 2050.",
+          "A slight high growth scenario wherein Capacity addition grows rapidly and cumulative capacity reaches 40.54 GW in  2050.",
+          "A highly optimistic scenario where cumulative capacity becomes 24.69 GW in 2050."
+        ],
+        "scenarioDesc": {
+          1: [
+            "Cumulative capacity becomes 66.61 GW in 2050.",
+            "Assumes that coal based generation might receives support. Cumulative capacity becomes 52.02 GW in 2050.",
+            "A slight high growth scenario wherein Capacity addition grows rapidly and cumulative capacity reaches 40.54 GW in  2050.",
+            "A highly optimistic scenario where cumulative capacity becomes 24.69 GW in 2050."
+          ],
+          2: [
+            "Cumulative capacity becomes 66.61 GW in 2050.",
+            "Assumes that coal based generation might receives support. Cumulative capacity becomes 52.02 GW in 2050.",
+            "A slight high growth scenario wherein Capacity addition grows rapidly and cumulative capacity reaches 40.54 GW in  2050.",
+            "A highly optimistic scenario where cumulative capacity becomes 24.69 GW in 2050."
+          ]
+        }
       },
       {
         "id": 7,
-        "name": "Coal plant efficiency",
+        "name": "Efficiency of Coal Power Stations",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -601,15 +645,29 @@ export const supplyGroups = [
           "saved": 2
         },
         "desc": [
-          "<><html>IGGG is (0 %, 40%, 30%, 30%) by 2050",
-          "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (0 %, 10%, 40%, 50%) by 2050",
-          "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (0 %, 5%, 30%, 65%) by 2050",
-          "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (0 %, 0%, 20%, 80%) by 2050"
-        ]
+          "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050",
+          "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050",
+          "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050",
+          "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050"
+        ],
+        "scenarioDesc": {
+          1: [
+            "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050",
+            "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050",
+            "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050",
+            "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050"
+          ],
+          2: [
+            "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050",
+            "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050",
+            "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050",
+            "Percentage of  sub-critical, super-critical, ultra super critical and IGGG is (32.7%, 40%, 46%, 49%) by 2050"
+          ]
+        }
       },
       {
         "id": 9,
-        "name": "Coal with carbon capture",
+        "name": "CCS Power Stations",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -619,31 +677,28 @@ export const supplyGroups = [
         },
         "desc": [
           "No CCS power plant is commissioned",
-          "Early adoption of CCS. Its capacity rises to 950 MW till 2050.",
-          "A high adoption of this technology and CCS-equipped capacity and generation grow to 4GW by 2050.",
-          "More generation plants with CCS technology get deployed, increasing to 6.4 GW by 2050."
-        ]
-      },
-      {
-        "id": 5,
-        "name": "Gas power stations",
-        "levels": {
-          "s1": 1,
-          "bau": 2,
-          "s3": 3,
-          "s4": 4,
-          "saved": 2
-        },
-        "desc": [
-          "New projects get added from 2030. Cumulative capacity remains at 2.8 GW in 2050.",
-          "A favourable scenario as new gas power projects get added from 2025. Gas power stations capacity reaches 3.5 GW in 2050.",
-          "Assumes a higher growth in gas generation. Gas power stations capacity reaches 4.3 GW in 2050.",
-          "A highly optimistic scenario where fuel availability might not be an issue. Cumulative capacity of gas based power stations become 5.2 GW in 2045 and remains constant thereafter."
-        ]
+          "Early adoption of CCS. Its capacity rises to 0.56 GW till 2050.",
+          "A high adoption of this technology and CCS-equipped capacity and generation grow to 1.11 GW by 2050.",
+          "More generation plants with CCS technology get deployed, increasing to 2.22 GW by 2050."
+        ],
+        "scenarioDesc": {
+          1: [
+            "No CCS power plant is commissioned",
+            "Early adoption of CCS. Its capacity rises to 0.56 GW till 2050.",
+            "A high adoption of this technology and CCS-equipped capacity and generation grow to 1.11 GW by 2050.",
+            "More generation plants with CCS technology get deployed, increasing to 2.22 GW by 2050."
+          ],
+          2: [
+            "No CCS power plant is commissioned",
+            "Early adoption of CCS. Its capacity rises to 0.56 GW till 2050.",
+            "A high adoption of this technology and CCS-equipped capacity and generation grow to 1.11 GW by 2050.",
+            "More generation plants with CCS technology get deployed, increasing to 2.22 GW by 2050."
+          ]
+        }
       },
       {
         "id": 10,
-        "name": "CCS fuel mix",
+        "name": "CCS Fuel Mix",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -652,15 +707,29 @@ export const supplyGroups = [
           "saved": 2
         },
         "desc": [
-          "Level 1: Minimal clean fuel share in CCS fuel mix.",
-          "Level 2: Moderate clean fuel share in CCS fuel mix.",
-          "Level 3: Higher clean fuel share in CCS fuel mix.",
-          "Level 4: Maximum clean fuel share in CCS fuel mix."
-        ]
+          "CCS technology is completely based on coal and gas is not utilized for CCS at this stage.",
+          "Gas based CCS technology makes debut. The fuel split for coal and gas is 95% and 5% respectively by 2050.",
+          "Gas based CCS technology has begun but in a slow measure. The fuel split for coal and gas is 85% and 15% respectively by 2050.",
+          "The fuel split for coal and gas is 80% and 20% respectively by 2050."
+        ],
+        "scenarioDesc": {
+          1: [
+            "CCS technology is completely based on coal and gas is not utilized for CCS at this stage.",
+            "Gas based CCS technology makes debut. The fuel split for coal and gas is 95% and 5% respectively by 2050.",
+            "Gas based CCS technology has begun but in a slow measure. The fuel split for coal and gas is 85% and 15% respectively by 2050.",
+            "The fuel split for coal and gas is 80% and 20% respectively by 2050."
+          ],
+          2: [
+            "CCS technology is completely based on coal and gas is not utilized for CCS at this stage.",
+            "Gas based CCS technology makes debut. The fuel split for coal and gas is 95% and 5% respectively by 2050.",
+            "Gas based CCS technology has begun but in a slow measure. The fuel split for coal and gas is 85% and 15% respectively by 2050.",
+            "The fuel split for coal and gas is 80% and 20% respectively by 2050."
+          ]
+        }
       },
       {
         "id": 11,
-        "name": "Nuclear power",
+        "name": "Nuclear Power Stations II",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -669,15 +738,29 @@ export const supplyGroups = [
           "saved": 2
         },
         "desc": [
-          "A bleak scenario for nuclear. The capacity rises  to only 6.3 GW in 2050.",
-          "Assumes that nuclear reactors are developed in state and capacity rises to 11.3 GW in 2050.",
-          "An aggressive scenario that assumes that 0.5 GW capacity of FBR. Net nuclear capacity rises to 11.8 GW in 2050.",
-          "A highly optimistic scenario which can accommodate 1 GW by 2050 through FBR. The capacity goes to a high of 12.3 GW in 2050."
-        ]
+          "A bleak scenario for nuclear. The capacity rises  to only 3.4 GW in 2050.",
+          "Assumes that nuclear reactors are developed in state and capacity rises to 5.4 GW in 2050.",
+          "A better scenario for nuclear. Net nuclear capacity rises to 5.8 GW in 2050.",
+          "A highly optimistic scenario where the capacity goes to a high of 7.5 GW in 2050."
+        ],
+        "scenarioDesc": {
+          1: [
+            "A bleak scenario for nuclear. The capacity rises  to only 3.4 GW in 2050.",
+            "Assumes that nuclear reactors are developed in state and capacity rises to 5.4 GW in 2050.",
+            "A better scenario for nuclear. Net nuclear capacity rises to 5.8 GW in 2050.",
+            "A highly optimistic scenario where the capacity goes to a high of 7.5 GW in 2050."
+          ],
+          2: [
+            "A bleak scenario for nuclear. The capacity rises  to only 3.4 GW in 2050.",
+            "Assumes that nuclear reactors are developed in state and capacity rises to 5.4 GW in 2050.",
+            "A better scenario for nuclear. Net nuclear capacity rises to 5.8 GW in 2050.",
+            "A highly optimistic scenario where the capacity goes to a high of 7.5 GW in 2050."
+          ]
+        }
       },
       {
         "id": 12,
-        "name": "Large hydro",
+        "name": "Large Hydro Power Stations III",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -686,32 +769,29 @@ export const supplyGroups = [
           "saved": 1
         },
         "desc": [
-          "No new hydro capacity addition in the state. Cumulative capacity remains at 3.1 GW in 2050",
-          "A favourable scenario as new hydro projects gets added. Cumulative capacity reaches 3.2 GW in 2050",
-          "Assumes a higher growth in hydro generation. Hydro power stations capacity reaches 3.3 GW in 2050",
-          "A highly optimistic scenario where cumulative capacity reaches 3.4 GW in 2050"
-        ]
-      },
-      {
-        "id": 17,
-        "name": "Small hydro",
-        "levels": {
-          "s1": 1,
-          "bau": 2,
-          "s3": 3,
-          "s4": 4,
-          "saved": 1
-        },
-        "desc": [
-          "A low-growth scenario with 424 MW capacity in 2050.",
-          "A better growth, but still slow capacity addition. Total capacity reaches 511 MW in 2050.",
-          "Assumes an optimistic scenario where total capacity reaches 621 MW by 2050.",
-          "A highly aggressive outlook. Total capacity increases to 794 MW by 2050."
-        ]
+          "No new hydro capacity addition in the state. Cumulative capacity remains at 2.01 GW in 2050",
+          "A favourable scenario as new hydro projects gets added. Cumulative capacity reaches 2.24 GW in 2050",
+          "Assumes a higher growth in hydro generation. Hydro power stations capacity reaches 2.54 GW in 2050",
+          "A highly optimistic scenario where cumulative capacity reaches 2.82 GW in 2050"
+        ],
+        "scenarioDesc": {
+          1: [
+            "No new hydro capacity addition in the state. Cumulative capacity remains at 2.01 GW in 2050",
+            "A favourable scenario as new hydro projects gets added. Cumulative capacity reaches 2.24 GW in 2050",
+            "Assumes a higher growth in hydro generation. Hydro power stations capacity reaches 2.54 GW in 2050",
+            "A highly optimistic scenario where cumulative capacity reaches 2.82 GW in 2050"
+          ],
+          2: [
+            "No new hydro capacity addition in the state. Cumulative capacity remains at 2.01 GW in 2050",
+            "A favourable scenario as new hydro projects gets added. Cumulative capacity reaches 2.24 GW in 2050",
+            "Assumes a higher growth in hydro generation. Hydro power stations capacity reaches 2.54 GW in 2050",
+            "A highly optimistic scenario where cumulative capacity reaches 2.82 GW in 2050"
+          ]
+        }
       },
       {
         "id": 13,
-        "name": "Utility solar PV",
+        "name": "Solar Photovoltaic IV.a",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -720,32 +800,29 @@ export const supplyGroups = [
           "saved": 1
         },
         "desc": [
-          "Assumes slow capacity addition. Capacity rises to 22.4 GW by 2050.",
-          "A favourable scenario for solar. Plans will be achieved and capacity will rise to 30.3 GW  by 2050",
-          "A better scenario for solar. The capacity rises to 37.9 GW by 2050.",
-          "A heroic scenario for solar where there might not be any barrier to the growth of solar PV. Solar capacity rises to 51.3 GW by 2050."
-        ]
-      },
-      {
-        "id": 18,
-        "name": "Rooftop solar",
-        "levels": {
-          "s1": 1,
-          "bau": 2,
-          "s3": 3,
-          "s4": 4,
-          "saved": 1
-        },
-        "desc": [
-          "Assumes a low penetration rate resulting in total capacity of 4 GW by 2050.",
-          "The penetration rises with the total capacity reaching 11.4 GW by 2050.",
-          "An aggressive scenario with the penetration rate rising and resulting in total capacity of 17.7 GW by 2050.",
-          "All round development of this technology might take place, resulting in total capacity of 21.6 GW by 2050."
-        ]
+          "Assumes slow capacity addition. Capacity rises to 31 GW by 2050.",
+          "A favourable scenario for solar. Plans will be achieved and capacity will rise to 62 GW  by 2050",
+          "A better scenario for solar. The capacity rises to 111.64 GW by 2050.",
+          "A heroic scenario for solar where there might not be any barrier to the growth of solar PV. Solar capacity rises to 223.28 GW by 2050."
+        ],
+        "scenarioDesc": {
+          1: [
+            "Assumes slow capacity addition. Capacity rises to 31 GW by 2050.",
+            "A favourable scenario for solar. Plans will be achieved and capacity will rise to 62 GW  by 2050",
+            "A better scenario for solar. The capacity rises to 111.64 GW by 2050.",
+            "A heroic scenario for solar where there might not be any barrier to the growth of solar PV. Solar capacity rises to 223.28 GW by 2050."
+          ],
+          2: [
+            "Assumes slow capacity addition. Capacity rises to 31 GW by 2050.",
+            "A favourable scenario for solar. Plans will be achieved and capacity will rise to 62 GW  by 2050",
+            "A better scenario for solar. The capacity rises to 111.64 GW by 2050.",
+            "A heroic scenario for solar where there might not be any barrier to the growth of solar PV. Solar capacity rises to 223.28 GW by 2050."
+          ]
+        }
       },
       {
         "id": 15,
-        "name": "Onshore wind",
+        "name": "Onshore Wind IV.c.1",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -754,15 +831,91 @@ export const supplyGroups = [
           "saved": 1
         },
         "desc": [
-          "Assumes slow capacity addition. Capacity rises to 16.8 GW by 2050.",
-          "A favourable environment supports growth and  capacity reaches 23.5 GW by 2050.",
-          "Aggressive capacity addition, reaching  32.4 GW capacity by 2050.",
-          "A heroic scenario where there might not be any barrier to the growth of onshore wind power. The capacity rises to 45.4 GW by 2050."
-        ]
+          "Assumes slow capacity addition. Capacity rises to 3.92 GW by 2050.",
+          "A favourable environment supports growth and  capacity reaches 7.84 GW by 2050.",
+          "Aggressive capacity addition, reaching  10.27 GW capacity by 2050.",
+          "A heroic scenario where there might not be any barrier to the growth of onshore wind power. The capacity rises to 15.40 GW by 2050."
+        ],
+        "scenarioDesc": {
+          1: [
+            "Assumes slow capacity addition. Capacity rises to 3.92 GW by 2050.",
+            "A favourable environment supports growth and  capacity reaches 7.84 GW by 2050.",
+            "Aggressive capacity addition, reaching  10.27 GW capacity by 2050.",
+            "A heroic scenario where there might not be any barrier to the growth of onshore wind power. The capacity rises to 15.40 GW by 2050."
+          ],
+          2: [
+            "Assumes slow capacity addition. Capacity rises to 3.92 GW by 2050.",
+            "A favourable environment supports growth and  capacity reaches 7.84 GW by 2050.",
+            "Aggressive capacity addition, reaching  10.27 GW capacity by 2050.",
+            "A heroic scenario where there might not be any barrier to the growth of onshore wind power. The capacity rises to 15.40 GW by 2050."
+          ]
+        }
+      },
+      {
+        "id": 17,
+        "name": "Small Hydro Power Stations IV.d",
+        "levels": {
+          "s1": 1,
+          "bau": 2,
+          "s3": 3,
+          "s4": 4,
+          "saved": 1
+        },
+        "desc": [
+          "A low-growth scenario with 0.229 MW capacity in 2050.",
+          "A better growth, but still slow capacity addition. Total capacity reaches 0.306 MW in 2050.",
+          "Assumes an optimistic scenario where total capacity reaches 0.615 MW by 2050.",
+          "A highly aggressive outlook. Total capacity increases to 0.820 MW by 2050."
+        ],
+        "scenarioDesc": {
+          1: [
+            "A low-growth scenario with 0.229 MW capacity in 2050.",
+            "A better growth, but still slow capacity addition. Total capacity reaches 0.306 MW in 2050.",
+            "Assumes an optimistic scenario where total capacity reaches 0.615 MW by 2050.",
+            "A highly aggressive outlook. Total capacity increases to 0.820 MW by 2050."
+          ],
+          2: [
+            "A low-growth scenario with 0.229 MW capacity in 2050.",
+            "A better growth, but still slow capacity addition. Total capacity reaches 0.306 MW in 2050.",
+            "Assumes an optimistic scenario where total capacity reaches 0.615 MW by 2050.",
+            "A highly aggressive outlook. Total capacity increases to 0.820 MW by 2050."
+          ]
+        }
+      },
+      {
+        "id": 18,
+        "name": "Distribted Solar PV( Solar Rooftop) IV.e",
+        "levels": {
+          "s1": 1,
+          "bau": 2,
+          "s3": 3,
+          "s4": 4,
+          "saved": 1
+        },
+        "desc": [
+          "Assumes a low penetration rate resulting in total capacity of 8.80 GW by 2050.",
+          "The penetration rises with the total capacity reaching 9.72 GW by 2050.",
+          "An aggressive scenario with the penetration rate rising and resulting in total capacity of 18.41 GW by 2050.",
+          "All round development of this technology might take place, resulting in total capacity of 35 GW by 2050."
+        ],
+        "scenarioDesc": {
+          1: [
+            "Assumes a low penetration rate resulting in total capacity of 8.80 GW by 2050.",
+            "The penetration rises with the total capacity reaching 9.72 GW by 2050.",
+            "An aggressive scenario with the penetration rate rising and resulting in total capacity of 18.41 GW by 2050.",
+            "All round development of this technology might take place, resulting in total capacity of 35 GW by 2050."
+          ],
+          2: [
+            "Assumes a low penetration rate resulting in total capacity of 8.80 GW by 2050.",
+            "The penetration rises with the total capacity reaching 9.72 GW by 2050.",
+            "An aggressive scenario with the penetration rate rising and resulting in total capacity of 18.41 GW by 2050.",
+            "All round development of this technology might take place, resulting in total capacity of 35 GW by 2050."
+          ]
+        }
       },
       {
         "id": 19,
-        "name": "Solar water heaters",
+        "name": "Solar Water Heaters IV.f",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -771,16 +924,29 @@ export const supplyGroups = [
           "saved": 1
         },
         "desc": [
-          "Assumes a low penetration rate. Solar Water Heater collector space reaches 20.9 sq. km by 2050.",
-          "A relatively higher penetration rate. Solar Water Heater collector space reaches 73.1 sq. km by 2050.",
-          "An aggressive growth takes place. Solar Water Heater collector space reaches 130.5 sq. km by 2050.",
-          "A highly favourable regime results in Solar Water Heater collector space of 208.8 sq. km by 2050."
-        ]
+          "Assumes a low penetration rate. Solar Water Heater collector space reaches 1.04 thousand hactare by 2050.",
+          "A relatively higher penetration rate. Solar Water Heater collector space reaches 3.71 thousand hactare by 2050.",
+          "An aggressive growth takes place. Solar Water Heater collector space reaches 6.82 thousand hactareby 2050.",
+          "A highly favourable regime results in Solar Water Heater collector space of 10.81 thousand hactare by 2050."
+        ],
+        "scenarioDesc": {
+          1: [
+            "Assumes a low penetration rate. Solar Water Heater collector space reaches 1.04 thousand hactare by 2050.",
+            "A relatively higher penetration rate. Solar Water Heater collector space reaches 3.71 thousand hactare by 2050.",
+            "An aggressive growth takes place. Solar Water Heater collector space reaches 6.82 thousand hactareby 2050.",
+            "A highly favourable regime results in Solar Water Heater collector space of 10.81 thousand hactare by 2050."
+          ],
+          2: [
+            "Assumes a low penetration rate. Solar Water Heater collector space reaches 1.04 thousand hactare by 2050.",
+            "A relatively higher penetration rate. Solar Water Heater collector space reaches 3.71 thousand hactare by 2050.",
+            "An aggressive growth takes place. Solar Water Heater collector space reaches 6.82 thousand hactareby 2050.",
+            "A highly favourable regime results in Solar Water Heater collector space of 10.81 thousand hactare by 2050."
+          ]
+        }
       },
       {
         "id": 16,
         "name": "Offshore wind",
-        "note": "Not applicable to MP, still active in model",
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -793,7 +959,21 @@ export const supplyGroups = [
           "A favourable environment supports growth and capacity reaches 3.7 GW by 2050.",
           "Aggressive capacity addition, reaching 11.8 GW capacity by 2050.",
           "A heroic scenario where there might not be any barrier to the growth of offshore wind power. The capacity rises to 25.3 GW by 2050."
-        ]
+        ],
+        "scenarioDesc": {
+          1: [
+            "Assumes slow capacity addition. Capacity rises to 0.8 GW by 2050.",
+            "A favourable environment supports growth and capacity reaches 3.7 GW by 2050.",
+            "Aggressive capacity addition, reaching 11.8 GW capacity by 2050.",
+            "A heroic scenario where there might not be any barrier to the growth of offshore wind power. The capacity rises to 25.3 GW by 2050."
+          ],
+          2: [
+            "Assumes slow capacity addition. Capacity rises to 0.8 GW by 2050.",
+            "A favourable environment supports growth and capacity reaches 3.7 GW by 2050.",
+            "Aggressive capacity addition, reaching 11.8 GW capacity by 2050.",
+            "A heroic scenario where there might not be any barrier to the growth of offshore wind power. The capacity rises to 25.3 GW by 2050."
+          ]
+        }
       }
     ]
   },
@@ -1025,24 +1205,6 @@ export const supplyGroups = [
           "Storage grows at higher rate and reaches 7.5 GW by 2050.",
           "High growth scenario with storage capacity reaching 14 GW by 2050.",
           "Highly optimistic scenario with storage capacity reaching 18 GW in 2050."
-        ]
-      },
-      {
-        "id": 57,
-        "name": "Grid reliability",
-        "note": "Not supported by the calculation API yet",
-        "levels": {
-          "s1": 1,
-          "bau": 2,
-          "s3": 3,
-          "s4": 4,
-          "saved": 2
-        },
-        "desc": [
-          "",
-          "",
-          "",
-          ""
         ]
       }
     ]
