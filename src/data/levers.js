@@ -798,7 +798,7 @@ export const supplyGroups = [
     ]
   },
   {
-    "group": "Bioenergy and fuels",
+    "group": "Bioenergy Supply",
     "color": "#65A30D",
     "levers": [
       {
