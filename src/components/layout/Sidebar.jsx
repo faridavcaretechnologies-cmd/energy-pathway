@@ -77,11 +77,11 @@ const Sidebar = ({ isOpen, levels, gdpCase, scenarioKey, changedCount, onLeverCh
               borderRadius: "10px"
             }}
           >
-            5 sectors
+            {demandGroups.length} sectors
           </span>
         </div>
         {demandGroups.map((group) => (
-          <LeverGroup key={group.group} group={group} levels={levels} isOpen={openGroup === group.group} onToggle={() => setOpenGroup(openGroup === group.group ? null : group.group)} onChange={onLeverChange} />
+          <LeverGroup key={group.group} group={group} levels={levels} gdpCase={gdpCase} isOpen={openGroup === group.group} onToggle={() => setOpenGroup(openGroup === group.group ? null : group.group)} onChange={onLeverChange} />
         ))}
 
         <div
@@ -123,7 +123,7 @@ const Sidebar = ({ isOpen, levels, gdpCase, scenarioKey, changedCount, onLeverCh
           </span>
         </div>
         {supplyGroups.map((group) => (
-          <LeverGroup key={group.group} group={group} levels={levels} isOpen={openGroup === group.group} onToggle={() => setOpenGroup(openGroup === group.group ? null : group.group)} onChange={onLeverChange} />
+          <LeverGroup key={group.group} group={group} levels={levels} gdpCase={gdpCase} isOpen={openGroup === group.group} onToggle={() => setOpenGroup(openGroup === group.group ? null : group.group)} onChange={onLeverChange} />
         ))}
       </aside>
     </>

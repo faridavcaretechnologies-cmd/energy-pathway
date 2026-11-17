@@ -327,7 +327,7 @@ const ApiStatus = ({ status, error }) => {
   );
 };
 
-const HomePage = () => {
+const HomePage = ({ onNavigate }) => {
   const [activeTab, setActiveTab] = useState("demand");
   const [sidebarOpen, setSidebarOpen] = useState(isDesktop);
   const [levels, setLevels] = useState(() => levelsFor("bau"));
@@ -398,6 +398,7 @@ const HomePage = () => {
         onReset={() => setLevels(levelsFor("bau"))}
         changedCount={changedCount}
         onDownloadExcel={() => exportToExcel(result)}
+        onNavigate={onNavigate}
       />
       <Sidebar isOpen={sidebarOpen} levels={levels} gdpCase={gdpCase} scenarioKey={scenarioKey} changedCount={changedCount} onLeverChange={(id, level) => setLevels((current) => ({ ...current, [id]: level }))} onGdpChange={setGdpCase} onScenarioChange={(key) => setLevels(levelsFor(key))} onClose={() => setSidebarOpen(false)} />
       <main className={`main_content ${sidebarOpen ? "lg:pl-[360px]" : ""}`}>

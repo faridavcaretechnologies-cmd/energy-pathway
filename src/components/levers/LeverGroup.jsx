@@ -1,7 +1,7 @@
 import { useState } from "react";
 import LeverItem from "./LeverItem";
 import { ChevronIcon } from "../common/Icons";
-const LeverGroup = ({ group, levels, isOpen, onToggle, onChange }) => {
+const LeverGroup = ({ group, levels, gdpCase, isOpen, onToggle, onChange }) => {
   const [openLever, setOpenLever] = useState(group.levers[0].id);
   return (
     <div className="lever_group">
@@ -13,7 +13,7 @@ const LeverGroup = ({ group, levels, isOpen, onToggle, onChange }) => {
       {isOpen && (
         <div className="pb-[8px]">
           {group.levers.map((lever) => (
-            <LeverItem key={lever.id} lever={lever} level={levels[lever.id]} color={group.color} isOpen={openLever === lever.id} onToggle={() => setOpenLever(openLever === lever.id ? null : lever.id)} onChange={onChange} />
+            <LeverItem key={lever.id} lever={lever} level={levels[lever.id]} gdpCase={gdpCase} color={group.color} isOpen={openLever === lever.id} onToggle={() => setOpenLever(openLever === lever.id ? null : lever.id)} onChange={onChange} />
           ))}
         </div>
       )}

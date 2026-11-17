@@ -4,7 +4,7 @@ const tabs = [
   { id: "supply", label: "Supply" },
   { id: "emissions", label: "Emissions" }
 ];
-const Header = ({ activeTab, onTabChange, onToggleSidebar, onReset, changedCount, onDownloadExcel }) => (
+const Header = ({ activeTab, onTabChange, onToggleSidebar, onReset, changedCount, onDownloadExcel, onNavigate }) => (
   <header className="app_header">
     <button type="button" className="icon_button" onClick={onToggleSidebar} aria-label="Toggle sidebar">
       <MenuIcon />
@@ -23,6 +23,15 @@ const Header = ({ activeTab, onTabChange, onToggleSidebar, onReset, changedCount
         </button>
       ))}
     </nav>
+    <button
+      type="button"
+      onClick={() => (onNavigate ? onNavigate("/test-chart") : (window.location.href = "/test-chart"))}
+      className="location_tag flex items-center gap-1.5 font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-all hover:scale-105"
+      title="View 3D Animated Charts (/test-chart)"
+    >
+      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+      <span>3D Charts</span>
+    </button>
     <button
       type="button"
       className="outline_button hidden items-center gap-[6px] lg:flex"
