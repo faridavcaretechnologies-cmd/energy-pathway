@@ -27,7 +27,7 @@ const Sidebar = ({ isOpen, levels, gdpCase, scenarioKey, changedCount, onLeverCh
             <p className="mt-[8px] text-[12px] leading-[1.45] text-[#5F6F7A]">
               {Number(gdpCase) === 1
                 ? "High Growth Scenario (Assumes 8.6% CAGR till 2050)"
-                : "Low Growth Scenario (Economy grows at a rate of 6.01% CAGR till 2050)"}
+                : "Medium Growth Scenario (Economy grows at a rate of 7.5% CAGR till 2050)"}
             </p>
           </div>
         </div>
