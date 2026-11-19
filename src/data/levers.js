@@ -290,6 +290,7 @@ export const demandGroups = [
         "id": 44,
         "name": "Efficient commercial envelopes",
         "disabled": true,
+        "hidden": true,
         "levels": {
           "s1": 1,
           "bau": 2,
@@ -308,6 +309,7 @@ export const demandGroups = [
         "id": 45,
         "name": "Efficient commercial lighting and appliances",
         "disabled": true,
+        "hidden": true,
         "levels": {
           "s1": 1,
           "bau": 2,

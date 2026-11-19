@@ -384,7 +384,7 @@ const HomePage = () => {
   const result = useMemo(() => parseApiResponse(apiData), [apiData]);
   const bau = useMemo(() => parseApiResponse(apiBau), [apiBau]);
   const scenarioKey = matchScenario(levels);
-  const changedCount = allLevers.filter((lever) => levels[lever.id] !== lever.levels.bau).length;
+  const changedCount = allLevers.filter((lever) => !lever.hidden && levels[lever.id] !== lever.levels.bau).length;
   const handleTabChange = (tab) => {
     setActiveTab(tab);
     window.scrollTo({ top: 0 });
