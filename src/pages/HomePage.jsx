@@ -96,6 +96,7 @@ const makeEmptyResult = () => {
       Residential: [...zeros],
       Commercial: [...zeros],
       Agriculture: [...zeros],
+      Cooking: [...zeros],
       Others: [...zeros]
     },
     electricityTotal: [...zeros],
@@ -174,6 +175,7 @@ const parseApiResponse = (api) => {
             residential: interp(prev.electricityDemand.residential, next.electricityDemand.residential),
             commercial: interp(prev.electricityDemand.commercial, next.electricityDemand.commercial),
             agriculture: interp(prev.electricityDemand.agriculture, next.electricityDemand.agriculture),
+            cooking: interp(prev.electricityDemand.cooking, next.electricityDemand.cooking),
             other: interp(prev.electricityDemand.other ?? prev.electricityDemand.Others, next.electricityDemand.other ?? next.electricityDemand.Others),
             total: interp(prev.electricityDemand.total, next.electricityDemand.total)
           } : (prev.electricityDemand || next.electricityDemand)
@@ -240,12 +242,13 @@ const parseApiResponse = (api) => {
     Residential: col((r) => Number(r.electricityDemand?.residential ?? 0)),
     Commercial: col((r) => Number(r.electricityDemand?.commercial ?? 0)),
     Agriculture: col((r) => Number(r.electricityDemand?.agriculture ?? 0)),
+    Cooking: col((r) => Number(r.electricityDemand?.cooking ?? 0)),
     Others: col((r) => Number(r.electricityDemand?.other ?? r.electricityDemand?.Others ?? 0))
   };
   const electricityTotal = col((r, i) =>
     Number(
       r.electricityDemand?.total ??
-      (electricity.Industry[i] + electricity.Residential[i] + electricity.Commercial[i] + electricity.Agriculture[i] + electricity.Others[i])
+      (electricity.Industry[i] + electricity.Residential[i] + electricity.Commercial[i] + electricity.Agriculture[i] + electricity.Cooking[i] + electricity.Others[i])
     )
   );
 

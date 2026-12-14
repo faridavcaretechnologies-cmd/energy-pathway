@@ -43,6 +43,7 @@ export const exportToExcel = (result) => {
       )
     ],
     ["Agriculture", ...(electricity.Agriculture || []).map((v) => Math.round(Number(v) || 0))],
+    ["Cooking", ...(electricity.Cooking || []).map((v) => Math.round(Number(v) || 0))],
     ["Total", ...electricityTotal.map((v) => Math.round(Number(v) || 0))]
   ];
 

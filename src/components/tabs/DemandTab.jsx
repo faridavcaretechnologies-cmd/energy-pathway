@@ -14,7 +14,8 @@ const DemandTab = ({ result, levels }) => {
     Buildings: (electricity.Residential || []).map(
       (v, i) => (Number(v) || 0) + (Number(electricity.Commercial?.[i]) || 0)
     ),
-    Agriculture: electricity.Agriculture || []
+    Agriculture: electricity.Agriculture || [],
+    Cooking: electricity.Cooking || []
   };
 
   return (
