@@ -118,12 +118,17 @@ button:focus-visible {
   .dashboard-partners img { height: 22px; }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 640px) {
   .dashboard { --dashboard-header-height: 120px; }
   .dashboard-header { grid-template-columns: auto minmax(0, 1fr) auto; }
   .dashboard-partners { justify-content: center; }
-  .dashboard-partners img { height: 76px; }
+  .dashboard-partners img { height: 96px; }
+  .dashboard-header .header_logo { width: 34px; height: 34px; }
   .dashboard-controls { grid-column: auto; }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-partners img { flex-shrink: 0; max-width: none; }
 }
 
 @media (min-width: 1536px) {
