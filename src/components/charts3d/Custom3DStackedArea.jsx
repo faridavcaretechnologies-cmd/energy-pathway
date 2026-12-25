@@ -10,7 +10,6 @@ import {
 } from "recharts";
 import ChartTooltip from "./ChartTooltip";
 import ChartLegend from "./ChartLegend";
-import { ChartCalloutPill } from "./ChartValueLabel";
 import {
   AXIS_STYLE,
   CHART_THEME,
@@ -28,7 +27,6 @@ import {
   usePrefersReducedMotion
 } from "./chartColorUtils";
 import { YEARS } from "../../data/baseData";
-import { formatNumber } from "../../utils/format";
 
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
@@ -101,14 +99,11 @@ const StackedArea3DLayer = ({
   visibleKeys,
   allKeys,
   ids,
-  unit,
   hoveredKey,
   onHover,
   onLeave,
-  chartWidth,
   glossy,
-  signed = false,
-  netTotals
+  signed = false
 }) => {
   if (!xAxisMap || !yAxisMap || !offset || !rows.length) return null;
   const xAxis = Object.values(xAxisMap)[0];
@@ -119,7 +114,6 @@ const StackedArea3DLayer = ({
   const yScale = yAxis.scale;
   const { dx, dy } = getAreaExtrusion(offset.width);
   const baseY = yScale(0);
-  const isCompact = chartWidth < 520;
 
   // Build cumulative stacked coordinates for every visible layer
   const cumPrev = rows.map(() => 0);
@@ -169,7 +163,6 @@ const StackedArea3DLayer = ({
   ].join(" ");
 
   const topLayer = [...activeLayers].reverse().find(layer => rows.some(row => Number(row[layer.key]) > 0));
-  const finalTotal = cumPrev[lastIdx] || 0;
 
   // Build smooth top surface ribbon for the uppermost visible layer
   const buildUpperTopSurface = (layer) => {
@@ -406,37 +399,6 @@ const StackedArea3DLayer = ({
             <line x1={offset.left} x2={gridRightX} y1={baseY} y2={baseY} stroke="#64748B" strokeWidth={1.4} />
           </g>}
 
-          {/* 4. Final-year anchor marker & rounded total callout pill */}
-          {topLayer && finalTotal > 0 && (() => {
-            const topLast = topLayer.topPts[lastIdx];
-            const pal = getSectorPalette(topLayer.key);
-            const pillCenterX = Math.min(
-              xLast + dx * 0.25,
-              chartWidth - (netTotals ? (isCompact ? 66 : 84) : (isCompact ? 34 : 52))
-            );
-            return (
-              <g style={{ pointerEvents: "none" }}>
-                <circle
-                  cx={topLast.x}
-                  cy={topLast.y}
-                  r={isCompact ? 3.5 : 4.5}
-                  fill={pal.front}
-                  stroke="#FFFFFF"
-                  strokeWidth={2}
-                  filter={`url(#${ids.pillShadow})`}
-                />
-                <ChartCalloutPill
-                  x={pillCenterX}
-                  y={topLast.y - dy - 10}
-                  valueText={netTotals ? `Net ${formatNumber(netTotals[lastIdx], 1)}` : formatNumber(Math.round(finalTotal), 0)}
-                  unitText={unit}
-                  filterId={ids.pillShadow}
-                  compact={isCompact}
-                  pointer={true}
-                />
-              </g>
-            );
-          })()}
         </>
       )}
     </g>
@@ -467,7 +429,6 @@ const Custom3DStackedArea = ({
   const ids = useMemo(
     () => ({
       shadow: `${baseId}_shadow`,
-      pillShadow: `${baseId}_pill`,
       clip: `${baseId}_clip`,
       negative: `${baseId}_negative`,
       front: orderedKeys.map((_, idx) => `${baseId}_f_${idx}`),
@@ -595,15 +556,6 @@ const Custom3DStackedArea = ({
               <filter id={ids.shadow} x="-15%" y="-80%" width="130%" height="300%">
                 <feGaussianBlur stdDeviation={glossy ? 6 : 3.5} />
               </filter>
-              <filter id={ids.pillShadow} x="-25%" y="-35%" width="150%" height="185%">
-                <feDropShadow
-                  dx="0"
-                  dy="2"
-                  stdDeviation="2.5"
-                  floodColor="#10284B"
-                  floodOpacity="0.11"
-                />
-              </filter>
               <clipPath id={ids.clip}>
                 <rect x="0" y="0" width={chartWidth + 100} height={height + 100} />
               </clipPath>
@@ -687,14 +639,11 @@ const Custom3DStackedArea = ({
                   visibleKeys={visibleKeys}
                   allKeys={orderedKeys}
                   ids={ids}
-                  unit={unit}
                   hoveredKey={hoveredKey}
                   onHover={setHoveredKey}
                   onLeave={() => setHoveredKey(null)}
-                  chartWidth={chartWidth}
                   glossy={glossy}
                   signed={signed}
-                  netTotals={netTotals}
                 />
               }
             />

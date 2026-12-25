@@ -383,7 +383,7 @@ const HomePage = () => {
     window.scrollTo({ top: 0 });
   };
   return (
-    <div className="min-h-screen [&_.sidebar]:!top-[128px] lg:[&_.sidebar]:!top-[120px]">
+    <div className="dashboard min-h-screen">
       <Header
         activeTab={activeTab}
         onTabChange={handleTabChange}
@@ -393,7 +393,7 @@ const HomePage = () => {
         onDownloadExcel={() => exportToExcel(result)}
       />
       <Sidebar isOpen={sidebarOpen} levels={levels} gdpCase={gdpCase} scenarioKey={scenarioKey} changedCount={changedCount} onLeverChange={(id, level) => setLevels((current) => ({ ...current, [id]: level }))} onGdpChange={setGdpCase} onScenarioChange={(key) => setLevels(levelsFor(key))} onClose={() => setSidebarOpen(false)} />
-      <main className={`main_content !min-h-[calc(100vh-128px)] !pb-[6px] lg:!min-h-[calc(100vh-120px)] ${sidebarOpen ? "lg:pl-[360px]" : ""}`}>
+      <main className={`main_content !pb-[6px] ${sidebarOpen ? "lg:pl-[360px]" : ""}`}>
 
         <div className={`transition-opacity ${status === "loading" ? "opacity-60" : ""}`}>
           {activeTab === "demand" && <DemandTab result={result} levels={levels} />}

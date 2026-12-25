@@ -14,7 +14,7 @@ const ChartCard = ({
 }) => (
   <section
     className={`min-w-0 bg-white transition-shadow duration-200 hover:shadow-[0_6px_22px_rgba(16,40,75,0.08)] ${
-      wide ? "lg:col-span-2" : ""
+      wide ? "col-span-full" : ""
     } ${className}`}
     style={{
       backgroundColor: CHART_THEME.background,
@@ -24,7 +24,7 @@ const ChartCard = ({
       fontFamily: CHART_THEME.fontFamily
     }}
   >
-    <div className="chart-card-header flex items-start justify-between gap-3 px-4 pt-4 lg:px-6 lg:pt-5">
+    <div className="chart-card-header flex flex-wrap items-start justify-between gap-3 px-4 pt-4 lg:px-6 lg:pt-5">
       <div className="flex min-w-0 items-center gap-2.5">
         {icon && (
           <div
