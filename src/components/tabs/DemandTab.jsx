@@ -1,9 +1,11 @@
 import StatCard from "../common/StatCard";
-import ChartCard from "../common/ChartCard";
-import StackedAreaChart from "../common/StackedAreaChart";
-import StackedBarChart from "../common/StackedBarChart";
-import TotalBarChart from "../common/TotalBarChart";
-import { colors, demandColors } from "../../data/colors";
+import ChartCard from "../charts3d/ChartCard";
+import Custom3DStackedArea from "../charts3d/Custom3DStackedArea";
+import { DEMAND_SECTOR_ORDER, ELECTRICITY_SECTOR_ORDER } from "../charts3d/chartTheme";
+import { YEARS } from "../../data/baseData";
+import "../charts3d/glossyCharts.css";
+import Custom3DBar from "../charts3d/Custom3DBar";
+import { colors } from "../../data/colors";
 
 const DemandTab = ({ result, levels }) => {
   const { demand, demandTotal, electricity, electricityTotal } = result;
@@ -20,19 +22,21 @@ const DemandTab = ({ result, levels }) => {
 
   return (
     <>
-      <div className="stat_grid">
+      {/* Summary boxes retained for later use.
+<div className="stat_grid">
         <StatCard label="Energy demand" series={demandTotal} unit="TWh" color={colors.green} />
         <StatCard label="Electricity demand" series={electricityTotal} unit="TWh" color={colors.blue} />
       </div>
+*/}
       <div className="content_grid">
-        <ChartCard title="Total energy demand" unit="TWh / year" wide>
-          <TotalBarChart totalSeries={demandTotal} name="Total energy demand" color={colors.green} unit="TWh" />
+        <ChartCard className="glossy-chart" title="Total energy demand" subtitle="Projected Energy Demand (Madhya Pradesh)" unit="TWh / year" wide>
+          <Custom3DBar flat series={demandTotal} sectorSeries={demand} years={YEARS} name="Total energy demand" height={410} />
         </ChartCard>
-        <ChartCard title="Energy demand by sector" unit="TWh / year">
-          <StackedAreaChart series={demand} colorMap={demandColors} unit="TWh" />
+        <ChartCard className="glossy-chart" accentColor="#0891B2" title="Energy demand by sector" unit="TWh / year">
+          <Custom3DStackedArea glossy series={demand} years={YEARS} sectorOrder={DEMAND_SECTOR_ORDER} unit="TWh" height={410} />
         </ChartCard>
-        <ChartCard title="Electricity demand by sector" unit="TWh / year">
-          <StackedBarChart series={electricityBySector} colorMap={demandColors} unit="TWh" />
+        <ChartCard className="glossy-chart" accentColor="#84CC36" title="Electricity demand by sector" unit="TWh / year">
+          <Custom3DStackedArea glossy series={electricityBySector} years={YEARS} sectorOrder={ELECTRICITY_SECTOR_ORDER} yAxisLabel="Electricity Demand (TWh)" unit="TWh" height={410} />
         </ChartCard>
       </div>
     </>

@@ -1,3 +1,4 @@
+import DashboardFooter from "../components/layout/DashboardFooter";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Header from "../components/layout/Header";
 import Sidebar from "../components/layout/Sidebar";
@@ -157,8 +158,9 @@ const parseApiResponse = (api) => {
           buildings: interp(prev.buildings ?? prev.Buildings, next.buildings ?? next.Buildings),
           agriculture: interp(prev.agriculture ?? prev["Pumps & Tractors"], next.agriculture ?? next["Pumps & Tractors"]),
           cooking: interp(prev.cooking ?? prev.Cooking, next.cooking ?? next.Cooking),
-          totalEmissions: interp(prev.totalEmissions ?? prev.emissionsMtCO2e ?? prev.emissions, next.totalEmissions ?? next.emissionsMtCO2e ?? next.emissions),
-          perCapitaEmissions: interp(prev.perCapitaEmissions, next.perCapitaEmissions),
+          emissions: Object.fromEntries(["co2", "ch4", "n2o", "biofuelCredits", "total", "perCapita"].map(key => [key, prev.emissions?.[key] == null || next.emissions?.[key] == null ? null : interp(prev.emissions[key], next.emissions[key])])),
+          totalEmissions: interp(prev.totalEmissions ?? prev.emissionsMtCO2e ?? prev.emissions?.total ?? prev.emissions, next.totalEmissions ?? next.emissionsMtCO2e ?? next.emissions?.total ?? next.emissions),
+          perCapitaEmissions: interp(prev.perCapitaEmissions ?? prev.emissions?.perCapita, next.perCapitaEmissions ?? next.emissions?.perCapita),
           supplyBalance: prev.supplyBalance && next.supplyBalance ? {
             coal: interp(prev.supplyBalance.coal, next.supplyBalance.coal),
             oil: interp(prev.supplyBalance.oil, next.supplyBalance.oil),
@@ -253,8 +255,10 @@ const parseApiResponse = (api) => {
   );
 
   // Emissions
-  const emissions = col((r) => Number(r.totalEmissions ?? r.emissionsMtCO2e ?? r.emissions ?? 0));
-  const emissionsPerPerson = col((r) => Number(r.perCapitaEmissions ?? 0));
+  const emissions = col((r) => Number(r.totalEmissions ?? r.emissionsMtCO2e ?? r.emissions?.total ?? (typeof r.emissions === "number" ? r.emissions : 0)));
+  const emissionsPerPerson = col((r) => Number(r.perCapitaEmissions ?? r.emissions?.perCapita ?? 0));
+  const emissionsByGas = Object.fromEntries([["CO₂", "co2"], ["CH₄", "ch4"], ["N₂O", "n2o"]].map(([label, key]) => [label, col(r => r.emissions?.[key] == null ? null : Number(r.emissions[key]))]));
+  const biofuelCredits = col(r => Number(r.emissions?.biofuelCredits ?? 0));
 
   return {
     demand,
@@ -266,6 +270,8 @@ const parseApiResponse = (api) => {
     cleanSources,
     emissions,
     emissionsPerPerson,
+    emissionsByGas,
+    biofuelCredits,
     cleanShare: supply.clean.map((v, i) => (supplyTotal[i] ? (v / supplyTotal[i]) * 100 : 0)),
     coalShare: supply.coal.map((v, i) => (supplyTotal[i] ? (v / supplyTotal[i]) * 100 : 0)),
     renewableShare: supply.clean.map((v, i) => (supplyTotal[i] ? (v / supplyTotal[i]) * 100 : 0)),
@@ -393,7 +399,7 @@ const HomePage = () => {
     window.scrollTo({ top: 0 });
   };
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen [&_.sidebar]:!top-[128px] lg:[&_.sidebar]:!top-[120px]">
       <Header
         activeTab={activeTab}
         onTabChange={handleTabChange}
@@ -403,13 +409,14 @@ const HomePage = () => {
         onDownloadExcel={() => exportToExcel(result)}
       />
       <Sidebar isOpen={sidebarOpen} levels={levels} gdpCase={gdpCase} scenarioKey={scenarioKey} changedCount={changedCount} onLeverChange={(id, level) => setLevels((current) => ({ ...current, [id]: level }))} onGdpChange={setGdpCase} onScenarioChange={(key) => setLevels(levelsFor(key))} onClose={() => setSidebarOpen(false)} />
-      <main className={`main_content ${sidebarOpen ? "lg:pl-[360px]" : ""}`}>
+      <main className={`main_content !min-h-[calc(100vh-128px)] !pb-[6px] lg:!min-h-[calc(100vh-120px)] ${sidebarOpen ? "lg:pl-[360px]" : ""}`}>
         <ApiStatus status={status} error={error} />
         <div className={`transition-opacity ${status === "loading" ? "opacity-60" : ""}`}>
           {activeTab === "demand" && <DemandTab result={result} levels={levels} />}
           {activeTab === "supply" && <SupplyTab result={result} levels={levels} />}
           {activeTab === "emissions" && <EmissionsTab result={result} bau={bau} levels={levels} gdpCase={gdpCase} scenarioKey={scenarioKey} />}
         </div>
+        <DashboardFooter />
       </main>
     </div>
   );

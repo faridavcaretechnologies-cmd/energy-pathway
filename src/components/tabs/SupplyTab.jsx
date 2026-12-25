@@ -1,18 +1,20 @@
 import { useState } from "react";
 // import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import StatCard from "../common/StatCard";
-import ChartCard from "../common/ChartCard";
+import ChartCard from "../charts3d/ChartCard";
 // import ChartTooltip from "../common/ChartTooltip";
-import StackedAreaChart from "../common/StackedAreaChart";
-import StackedBarChart from "../common/StackedBarChart";
+import Custom3DStackedArea from "../charts3d/Custom3DStackedArea";
+import { YEARS } from "../../data/baseData";
+import "../charts3d/glossyCharts.css";
+
 import LevelLineChart from "../common/LevelLineChart";
 import StaticLineChart from "../common/StaticLineChart";
-import TotalBarChart from "../common/TotalBarChart";
+import Custom3DBar from "../charts3d/Custom3DBar";
 // import { axisProps } from "../common/chartTheme";
 // import { BASE, YEARS } from "../../data/baseData";
 import { LEVEL_DATA } from "../../data/levelData";
 // import { supplyViews } from "../../data/sectorViews";
-import { cleanColors, colors, supplyColors } from "../../data/colors";
+import { colors } from "../../data/colors";
 
 const SupplyTab = ({ result, levels }) => {
   const [view] = useState("supply");
@@ -57,21 +59,23 @@ const SupplyTab = ({ result, levels }) => {
   */
   return (
     <>
-      <div className="stat_grid">
+      {/* Summary boxes retained for later use.
+<div className="stat_grid">
         <StatCard label="Primary supply" series={supplyTotal} unit="TWh" color={colors.green} />
         <StatCard label="Renewable & clean energy" series={cleanTotal} unit="TWh" color={colors.blue} />
       </div>
+*/}
       <div className="content_grid">
-        <ChartCard title="Total primary energy supply" unit="TWh / year" wide>
-          <TotalBarChart totalSeries={supplyTotal} name="Total primary energy supply" color={colors.green} unit="TWh" />
+        <ChartCard className="glossy-chart" title="Total primary energy supply" unit="TWh / year" wide>
+          <Custom3DBar flat series={supplyTotal} sectorSeries={supplySeries} years={YEARS} name="Total primary energy supply" breakdownTitle="Primary energy supply" yAxisLabel="Primary energy supply (TWh)" height={410} />
         </ChartCard>
         <ChartCard title={title} subtitle={subtitle} unit={unit} source={levelData ? levelData.src : null}>
-          {!levelData && <StackedAreaChart series={supplySeries} colorMap={supplyColors} unit="TWh" />}
+          {!levelData && <Custom3DStackedArea glossy series={supplySeries} years={YEARS} sectorOrder={Object.keys(supplySeries)} yAxisLabel="Primary energy supply (TWh)" height={410} />}
           {levelData && levelData.static && <StaticLineChart data={levelData} />}
           {levelData && !levelData.static && <LevelLineChart data={levelData} selected={selected} />}
         </ChartCard>
         <ChartCard title="Renewable & clean energy supply" unit="TWh / year">
-          <StackedBarChart series={cleanSources} colorMap={cleanColors} unit="TWh" />
+          <Custom3DStackedArea glossy series={cleanSources} years={YEARS} sectorOrder={Object.keys(cleanSources)} yAxisLabel="Renewable & clean energy (TWh)" height={410} />
         </ChartCard>
       </div>
     </>
