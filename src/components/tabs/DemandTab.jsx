@@ -1,14 +1,14 @@
-import StatCard from "../common/StatCard";
+// import StatCard from "../common/StatCard";
 import ChartCard from "../charts3d/ChartCard";
 import Custom3DStackedArea from "../charts3d/Custom3DStackedArea";
 import { DEMAND_SECTOR_ORDER, ELECTRICITY_SECTOR_ORDER } from "../charts3d/chartTheme";
 import { YEARS } from "../../data/baseData";
 import "../charts3d/glossyCharts.css";
 import Custom3DBar from "../charts3d/Custom3DBar";
-import { colors } from "../../data/colors";
+// import { colors } from "../../data/colors";
 
 const DemandTab = ({ result, levels }) => {
-  const { demand, demandTotal, electricity, electricityTotal } = result;
+  const { demand, demandTotal, electricity /*, electricityTotal */ } = result;
 
   const electricityBySector = {
     Industry: electricity.Industry || [],

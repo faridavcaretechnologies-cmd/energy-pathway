@@ -1,10 +1,10 @@
-import StatCard from "../common/StatCard";
+// import StatCard from "../common/StatCard";
 import ChartCard from "../charts3d/ChartCard";
 import Custom3DBar from "../charts3d/Custom3DBar";
 import Custom3DStackedArea from "../charts3d/Custom3DStackedArea";
 import GradientLineChart from "../charts3d/GradientLineChart";
 import { YEARS } from "../../data/baseData";
-import { colors } from "../../data/colors";
+// import { colors } from "../../data/colors";
 import "../charts3d/glossyCharts.css";
 
 const EmissionsTab = ({ result }) => (

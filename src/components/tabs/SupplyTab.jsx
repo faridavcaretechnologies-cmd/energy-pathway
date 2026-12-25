@@ -1,6 +1,6 @@
 import { useState } from "react";
 // import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import StatCard from "../common/StatCard";
+// import StatCard from "../common/StatCard";
 import ChartCard from "../charts3d/ChartCard";
 // import ChartTooltip from "../common/ChartTooltip";
 import Custom3DStackedArea from "../charts3d/Custom3DStackedArea";
@@ -14,17 +14,17 @@ import Custom3DBar from "../charts3d/Custom3DBar";
 // import { BASE, YEARS } from "../../data/baseData";
 import { LEVEL_DATA } from "../../data/levelData";
 // import { supplyViews } from "../../data/sectorViews";
-import { colors } from "../../data/colors";
+// import { colors } from "../../data/colors";
 
 const SupplyTab = ({ result, levels }) => {
   const [view] = useState("supply");
   const { supply, supplyTotal, cleanSources } = result;
-  const cleanTotal =
-    supply?.clean && supply.clean.some((v) => Number(v) > 0)
-      ? supply.clean
-      : (cleanSources?.Solar || []).map((_, i) =>
-          Object.values(cleanSources).reduce((sum, s) => sum + (Number(s?.[i]) || 0), 0)
-        );
+//   const cleanTotal =
+//     supply?.clean && supply.clean.some((v) => Number(v) > 0)
+//       ? supply.clean
+//       : (cleanSources?.Solar || []).map((_, i) =>
+//           Object.values(cleanSources).reduce((sum, s) => sum + (Number(s?.[i]) || 0), 0)
+//         );
   const supplySeries = {
     "Renewable & clean energy": supply.clean,
     "Agriculture/waste": supply.bio,
