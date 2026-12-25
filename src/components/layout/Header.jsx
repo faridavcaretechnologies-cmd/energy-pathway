@@ -21,10 +21,10 @@ export default function Header({ activeTab, onTabChange, onToggleSidebar, onRese
         <div className="hidden min-w-0 sm:block lg:hidden xl:block"><p className="text-sm font-bold text-[#17252c]">Madhya Pradesh</p><p className="text-[11px] text-[#60717a]">State Energy Calculator</p></div>
       </div>
     </div>
-    <div className="ml-auto flex items-center gap-1.5 sm:gap-4 lg:mx-auto lg:gap-4" aria-label="Dashboard partners">
-      <img className="h-10 w-9 object-contain lg:h-[58px] lg:w-[54px]" src="/partners/mp_logo.png" alt="Government of Madhya Pradesh" />
-      <img className="h-[50px] w-[34px] sm:w-[40px] object-contain lg:h-[102px] lg:w-[92px]" src="/partners/mp_logo2.png" alt="Project partner" />
-      <img className="h-[66px] w-[120px] sm:w-[150px] object-contain lg:h-[112px] lg:w-[330px]" src="/partners/mp_logo3.jpeg" alt="German Federal Government and International Climate Initiative" />
+    <div className="ml-auto flex items-center gap-2.5 sm:gap-5 lg:mx-auto lg:gap-8 xl:gap-10" aria-label="Dashboard partners">
+      <img className="h-8 w-auto max-w-none shrink-0 object-contain sm:h-11 lg:h-[76px] xl:h-[96px]" src="/partners/mp_logo.png" alt="Government of Madhya Pradesh" />
+      <img className="h-8 w-auto max-w-none shrink-0 object-contain sm:h-11 lg:h-[76px] xl:h-[96px]" src="/partners/mp_logo2.png" alt="Project partner" />
+      <img className="h-8 w-auto max-w-none shrink-0 object-contain sm:h-11 lg:h-[76px] xl:h-[96px]" src="/partners/mp_logo3-cropped.png?v=2" alt="German Federal Government and International Climate Initiative" />
     </div>
     <div className="flex h-12 w-full items-center justify-between gap-3 lg:h-auto lg:w-auto lg:gap-4">
       <nav className="flex items-center gap-1 rounded-xl bg-[#f0f5f5] p-1" aria-label="Dashboard sections">

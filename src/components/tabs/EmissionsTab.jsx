@@ -17,7 +17,7 @@ const EmissionsTab = ({ result }) => (
 */}
     <div className="content_grid">
       <ChartCard wide className="glossy-chart col-span-full" title="Total Emissions" unit="MtCO₂e">
-        <Custom3DBar flat sectorSeries={result.emissionsByGas} breakdownTitle="Emissions by gas (before credits)" pieShareLabel="of gas emissions" series={result.emissions} years={YEARS} name="Total Emissions" unit="MtCO₂e" yAxisLabel="Emissions (MtCO₂e)" height={410} />
+        <Custom3DBar flat sectorSeries={{ ...result.emissionsByGas, "Biofuel credits": result.biofuelCredits || [] }} breakdownTitle="Emissions and biofuel credits" pieShareLabel="of absolute contributions" series={result.emissions} years={YEARS} name="Total Emissions" unit="MtCO₂e" yAxisLabel="Emissions (MtCO₂e)" height={410} />
       </ChartCard>
       <ChartCard className="glossy-chart" title="Emissions by Gas" unit="MtCO₂e" info="CO₂, CH₄ and N₂O above zero, with negative biofuel credits below zero. Measured in MtCO₂e. Per-capita emissions are shown separately in tCO₂e / person.">
         <p className="px-4 pt-2 text-xs text-slate-500 lg:px-6">Gases appear above zero; biofuel credits below zero reduce the net total.</p>

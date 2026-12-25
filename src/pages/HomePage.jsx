@@ -319,23 +319,6 @@ const callApi = async (levels, gdpCase, signal) => {
   return data;
 };
 
-const statusStyles = {
-  loading: { dot: "#F59E0B", bg: "#FFFBEB", border: "#FDE68A" },
-  ok: { dot: "#16A34A", bg: "#F0FDF4", border: "#BBF7D0" },
-  error: { dot: "#DC2626", bg: "#FEF2F2", border: "#FECACA" }
-};
-
-const ApiStatus = ({ status, error }) => {
-  const style = statusStyles[status];
-  const text = status === "loading" ? "Loading data from API…" : status === "ok" ? "Showing data from API" : `API error: ${error}. Showing 0 values.`;
-  return (
-    <div className="mb-[12px] flex items-center gap-[8px] rounded-[8px] border px-[12px] py-[8px] text-[13px] text-[#0F1B24]" style={{ background: style.bg, borderColor: style.border }} role="status">
-      <span className={`h-[8px] w-[8px] shrink-0 rounded-full ${status === "loading" ? "animate-pulse" : ""}`} style={{ background: style.dot }} />
-      {text}
-    </div>
-  );
-};
-
 const HomePage = () => {
   const [activeTab, setActiveTab] = useState("demand");
   const [sidebarOpen, setSidebarOpen] = useState(isDesktop);
@@ -344,7 +327,7 @@ const HomePage = () => {
   const [apiData, setApiData] = useState(null);
   const [apiBau, setApiBau] = useState(null);
   const [status, setStatus] = useState("loading");
-  const [error, setError] = useState("");
+
   const bauCache = useRef({}); // BAU result per GDP case, fetched once
 
   // Call the API on every lever / GDP / scenario change.
@@ -353,6 +336,7 @@ const HomePage = () => {
     const controller = new AbortController();
     let timedOut = false;
     setStatus("loading");
+    console.log("[API] Loading dashboard data");
     const timeout = setTimeout(() => {
       timedOut = true;
       controller.abort();
@@ -370,7 +354,7 @@ const HomePage = () => {
         setApiData(current);
         setApiBau(bauData);
         setStatus("ok");
-        setError("");
+        console.log("[API] Showing data from API");
       } catch (err) {
         if (err.name === "AbortError" && !timedOut) return; // replaced by a newer request
         const message = timedOut ? `no response after ${TIMEOUT_MS / 1000}s` : err.message;
@@ -378,7 +362,7 @@ const HomePage = () => {
         setApiData(null);
         setApiBau(null);
         setStatus("error");
-        setError(message);
+
       } finally {
         clearTimeout(timeout);
       }
@@ -410,7 +394,7 @@ const HomePage = () => {
       />
       <Sidebar isOpen={sidebarOpen} levels={levels} gdpCase={gdpCase} scenarioKey={scenarioKey} changedCount={changedCount} onLeverChange={(id, level) => setLevels((current) => ({ ...current, [id]: level }))} onGdpChange={setGdpCase} onScenarioChange={(key) => setLevels(levelsFor(key))} onClose={() => setSidebarOpen(false)} />
       <main className={`main_content !min-h-[calc(100vh-128px)] !pb-[6px] lg:!min-h-[calc(100vh-120px)] ${sidebarOpen ? "lg:pl-[360px]" : ""}`}>
-        <ApiStatus status={status} error={error} />
+
         <div className={`transition-opacity ${status === "loading" ? "opacity-60" : ""}`}>
           {activeTab === "demand" && <DemandTab result={result} levels={levels} />}
           {activeTab === "supply" && <SupplyTab result={result} levels={levels} />}

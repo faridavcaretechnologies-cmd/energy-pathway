@@ -9,7 +9,7 @@ const shadeSupply = (hex, target, amount) => {
   const n = parseInt(hex.slice(1), 16);
   return "#" + [16, 8, 0].map(shift => Math.round(((n >> shift) & 255) * (1 - amount) + target * amount).toString(16).padStart(2, "0")).join("");
 };
-const supplyPalettes = Object.fromEntries(Object.entries({ ...supplyColors, ...cleanColors, "Biofuel credits": "#16A085", "CO₂": "#FF941F", "CH₄": "#19B9DF", "N₂O": "#9560E9" }).map(([key, color]) => [key, {
+const supplyPalettes = Object.fromEntries(Object.entries({ ...supplyColors, ...cleanColors, "Biofuel credits": "#DC2626", "CO₂": "#FF941F", "CH₄": "#19B9DF", "N₂O": "#9560E9" }).map(([key, color]) => [key, {
   front: color, frontTop: shadeSupply(color, 255, .2), frontBottom: shadeSupply(color, 0, .12),
   top: shadeSupply(color, 255, .3), topLight: shadeSupply(color, 255, .55),
   side: shadeSupply(color, 0, .25), sideTop: shadeSupply(color, 0, .15), sideBottom: shadeSupply(color, 0, .4),
