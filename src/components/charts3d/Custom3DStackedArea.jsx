@@ -341,7 +341,7 @@ const StackedArea3DLayer = ({
                 {/* Main continuous layer body */}
                 <path
                   d={bandPath}
-                  fill={`url(#${layer.negative ? ids.negative : ids.front[layer.keyIdx]})`}
+                  fill={`url(#${ids.front[layer.keyIdx]})`}
                 />
 
                 {/* Subtle inner bevel ribbon just below upper boundary for dimensional slab look */}
@@ -430,7 +430,6 @@ const Custom3DStackedArea = ({
     () => ({
       shadow: `${baseId}_shadow`,
       clip: `${baseId}_clip`,
-      negative: `${baseId}_negative`,
       front: orderedKeys.map((_, idx) => `${baseId}_f_${idx}`),
       top: orderedKeys.map((_, idx) => `${baseId}_t_${idx}`),
       side: orderedKeys.map((_, idx) => `${baseId}_s_${idx}`)
@@ -530,7 +529,6 @@ const Custom3DStackedArea = ({
             }}
           >
             <defs>
-              <pattern id={ids.negative} width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#FEF2F2" /><circle cx="2" cy="2" r="1" fill="#DC2626" /></pattern>
               {orderedKeys.map((key, idx) => {
                 const pal = getSectorPalette(key);
                 return (
