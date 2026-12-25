@@ -29,7 +29,7 @@ const DemandTab = ({ result, levels }) => {
       </div>
 */}
       <div className="content_grid">
-        <ChartCard className="glossy-chart" title="Total energy demand" subtitle="Projected Energy Demand (Madhya Pradesh)" unit="TWh / year" wide>
+        <ChartCard className="glossy-chart" title="Total energy demand" subtitle="Projected Energy Demand" unit="TWh / year" wide>
           <Custom3DBar flat series={demandTotal} sectorSeries={demand} years={YEARS} name="Total energy demand" height={410} />
         </ChartCard>
         <ChartCard className="glossy-chart" accentColor="#0891B2" title="Energy demand by sector" unit="TWh / year">
