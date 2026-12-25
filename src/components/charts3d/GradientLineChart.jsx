@@ -32,7 +32,7 @@ const useAnimatedLineRows = (targetRows, reducedMotion) => {
   const [displayRows, setDisplayRows] = useState(targetRows);
   const prevRef = useRef(targetRows);
   const rafRef = useRef(null);
-
+ 
   useEffect(() => {
     if (reducedMotion || !prevRef.current || prevRef.current.length !== targetRows.length) {
       prevRef.current = targetRows;
@@ -185,16 +185,18 @@ const GradientLineChart = ({
           filter={`url(#${ids.dotShadow})`}
         />
 
-        <ChartCalloutPill
-          x={cx}
-          y={cy - (isCompact && index % 2 === 1 ? 38 : isFocused ? 12 : 10)}
-          valueText={labelText}
-          active={isFocused}
-          activeColor={EMISSIONS_LINE_THEME.line}
-          filterId={ids.pillShadow}
-          compact={isCompact}
-          pointer={true}
-        />
+        {(!isCompact || index % 2 === 0 || index === targetRows.length - 1 || isFocused) && (
+          <ChartCalloutPill
+            x={cx}
+            y={cy - (isFocused ? 12 : 10)}
+            valueText={labelText}
+            active={isFocused}
+            activeColor={EMISSIONS_LINE_THEME.line}
+            filterId={ids.pillShadow}
+            compact={isCompact}
+            pointer={true}
+          />
+        )}
       </g>
     );
   };
@@ -215,8 +217,8 @@ const GradientLineChart = ({
           <AreaChart
             data={animatedRows}
             margin={{
-              top: isCompact ? 68 : 48,
-              right: 34,
+              top: 48,
+              right: isCompact ? 22 : 34,
               left: isCompact ? 0 : 12,
               bottom: 6
             }}

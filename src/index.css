@@ -53,12 +53,12 @@ button:focus-visible {
 
 /* Keep the state name, partners and navigation visible as zoom reduces width. */
 .dashboard {
-  --dashboard-header-height: 192px;
+  --dashboard-header-height: 72px;
 }
 
 .dashboard-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px 16px;
   height: var(--dashboard-header-height);
@@ -89,12 +89,33 @@ button:focus-visible {
   min-height: calc(100vh - var(--dashboard-header-height));
 }
 
-@media (min-width: 640px) {
-  .dashboard { --dashboard-header-height: 128px; }
-  .dashboard-header { grid-template-columns: auto minmax(0, 1fr); }
-  .dashboard-partners { justify-content: flex-end; gap: 20px; }
-  .dashboard-partners img { height: 44px; }
-  .dashboard-controls { grid-column: 1 / -1; }
+@media (max-width: 1279px) {
+  .dashboard .dashboard-header { gap: 8px; padding-left: 8px; padding-right: 8px; }
+  .dashboard-header > div:first-child, .dashboard-header .header_brand { gap: 6px; }
+  .dashboard-header .header_brand p:first-child { font-size: 12px; }
+  .dashboard-header .header_brand p:last-child { font-size: 9px; }
+  .dashboard-header .header_logo, .dashboard-header .icon_button { width: 28px; height: 28px; }
+  .dashboard-header .dashboard-controls { gap: 6px; }
+  .dashboard-controls nav { gap: 0; padding: 2px; }
+  .dashboard-controls nav button, .dashboard-controls > div > button { font-size: 11px; padding: 6px; }
+  .dashboard-partners { gap: 8px; }
+  .dashboard-partners img { height: 40px; }
+}
+
+@media (max-width: 639px) {
+  .dashboard { --dashboard-header-height: 56px; }
+  .dashboard .dashboard-header { gap: 3px; padding-left: 3px; padding-right: 3px; }
+  .dashboard-header > div:first-child, .dashboard-header .header_brand { gap: 3px; }
+  .dashboard-header .header_brand p:first-child { font-size: 8px; }
+  .dashboard-header .header_brand p:last-child { font-size: 6px; }
+  .dashboard-header .header_logo, .dashboard-header .icon_button { width: 18px; height: 22px; }
+  .dashboard-header .header_logo svg, .dashboard-header .icon_button svg { width: 14px; height: 14px; }
+  .dashboard-header .dashboard-controls { gap: 2px; }
+  .dashboard-controls nav button, .dashboard-controls > div > button { font-size: 7px; padding: 5px 2px; }
+  .dashboard-controls > div > button { gap: 1px; }
+  .dashboard-controls > div > button svg { width: 8px; }
+  .dashboard-partners { gap: 3px; }
+  .dashboard-partners img { height: 22px; }
 }
 
 @media (min-width: 1280px) {
