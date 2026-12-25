@@ -19,9 +19,9 @@ const EmissionsTab = ({ result }) => (
       <ChartCard wide className="glossy-chart col-span-full" title="Total Emissions" unit="MtCO₂e">
         <Custom3DBar flat sectorSeries={result.emissionsByGas} breakdownTitle="Emissions by gas (before credits)" pieShareLabel="of gas emissions" series={result.emissions} years={YEARS} name="Total Emissions" unit="MtCO₂e" yAxisLabel="Emissions (MtCO₂e)" height={410} />
       </ChartCard>
-      <ChartCard className="glossy-chart" title="Emissions by Gas" unit="MtCO₂e" info="CO₂, CH₄ and N₂O before biofuel credits. Measured in MtCO₂e. Per-capita emissions are shown separately in tCO₂e / person.">
-        <p className="px-4 pt-2 text-xs text-slate-500 lg:px-6">Gas emissions before biofuel credits; Total Emissions shows the API's net total.</p>
-        {Object.values(result.emissionsByGas || {}).some(values => values.some(value => value != null)) ? <Custom3DStackedArea glossy series={result.emissionsByGas} years={YEARS} sectorOrder={["CO₂", "CH₄", "N₂O"]} unit="MtCO₂e" yAxisLabel="Emissions (MtCO₂e)" height={410} /> : <p className="flex h-[410px] items-center justify-center text-sm text-slate-500">Gas breakdown is not available.</p>}
+      <ChartCard className="glossy-chart" title="Emissions by Gas" unit="MtCO₂e" info="CO₂, CH₄ and N₂O above zero, with negative biofuel credits below zero. Measured in MtCO₂e. Per-capita emissions are shown separately in tCO₂e / person.">
+        <p className="px-4 pt-2 text-xs text-slate-500 lg:px-6">Gases appear above zero; biofuel credits below zero reduce the net total.</p>
+        {Object.values(result.emissionsByGas || {}).some(values => values.some(value => value != null)) ? <Custom3DStackedArea glossy signed netTotals={result.emissions} series={{ ...result.emissionsByGas, "Biofuel credits": result.biofuelCredits || [] }} years={YEARS} sectorOrder={["CO₂", "CH₄", "N₂O", "Biofuel credits"]} unit="MtCO₂e" yAxisLabel="Emissions (MtCO₂e)" height={410} /> : <p className="flex h-[410px] items-center justify-center text-sm text-slate-500">Gas breakdown is not available.</p>}
       </ChartCard>
       <ChartCard className="glossy-chart" title="Per Capita Emissions" unit="tCO₂e / person">
         <GradientLineChart glossy series={result.emissionsPerPerson} years={YEARS} name="Per Capita Emissions" unit="tCO₂e / person" tooltipUnit="tCO₂e / person" yAxisLabel="Emissions (tCO₂e / person)" height={410} />

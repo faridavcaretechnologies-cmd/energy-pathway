@@ -10,7 +10,9 @@ const ChartTooltip = ({
   hoveredKey = null,
   showTotal = true,
   orderedKeys = null,
-  colorResolver = null
+  colorResolver = null,
+  totalLabel = "Total",
+  totalDataKey = null
 }) => {
   if (!active || !payload || !payload.length) return null;
 
@@ -43,7 +45,7 @@ const ChartTooltip = ({
 
   if (!items.length) return null;
 
-  const total = items.reduce((sum, item) => sum + (Number(item.value) || 0), 0);
+  const total = (totalDataKey && payload[0]?.payload?.[totalDataKey]) ?? items.reduce((sum, item) => sum + (Number(item.value) || 0), 0);
 
   return (
     <div
@@ -110,7 +112,7 @@ const ChartTooltip = ({
           className="mt-2 flex items-center justify-between gap-4 border-t border-[#E2E8F0] pt-1.5 text-[12px] font-bold"
           style={{ color: CHART_THEME.textPrimary }}
         >
-          <span>Total</span>
+          <span>{totalLabel}</span>
           <span className="tabular-nums">
             {formatNumber(total, digits)}
             {unit ? <span className="ml-1 font-semibold text-[#64748B]">{unit}</span> : null}

@@ -106,7 +106,9 @@ const StackedArea3DLayer = ({
   onHover,
   onLeave,
   chartWidth,
-  glossy
+  glossy,
+  signed = false,
+  netTotals
 }) => {
   if (!xAxisMap || !yAxisMap || !offset || !rows.length) return null;
   const xAxis = Object.values(xAxisMap)[0];
@@ -121,18 +123,21 @@ const StackedArea3DLayer = ({
 
   // Build cumulative stacked coordinates for every visible layer
   const cumPrev = rows.map(() => 0);
+  const cumNegative = rows.map(() => 0);
   const layers = visibleKeys.map((key) => {
     const bottomPts = [];
     const topPts = [];
     let hasPositive = false;
 
     rows.forEach((row, i) => {
-      const val = Math.max(0, Number(row[key] ?? 0));
-      if (val > 0) hasPositive = true;
+      const val = signed ? Number(row[key] ?? 0) : Math.max(0, Number(row[key] ?? 0));
+      if (val !== 0) hasPositive = true;
       const x = xScale(row.year);
-      const yBot = yScale(cumPrev[i]);
-      cumPrev[i] += val;
-      const yTop = yScale(cumPrev[i]);
+      const cumulative = val < 0 ? cumNegative : cumPrev;
+      const start = cumulative[i];
+      cumulative[i] += val;
+      const yBot = yScale(Math.min(start, cumulative[i]));
+      const yTop = yScale(Math.max(start, cumulative[i]));
       bottomPts.push({ x, y: yBot });
       topPts.push({ x, y: yTop });
     });
@@ -140,6 +145,7 @@ const StackedArea3DLayer = ({
     return {
       key,
       keyIdx: allKeys.indexOf(key),
+      negative: signed && rows.some(row => Number(row[key]) < 0),
       bottomPts,
       topPts,
       hasPositive
@@ -162,7 +168,7 @@ const StackedArea3DLayer = ({
     "Z"
   ].join(" ");
 
-  const topLayer = activeLayers[activeLayers.length - 1];
+  const topLayer = [...activeLayers].reverse().find(layer => rows.some(row => Number(row[layer.key]) > 0));
   const finalTotal = cumPrev[lastIdx] || 0;
 
   // Build smooth top surface ribbon for the uppermost visible layer
@@ -185,7 +191,7 @@ const StackedArea3DLayer = ({
       <g style={{ pointerEvents: "none" }}>
         {yTicks.map((t) => {
           const ty = yScale(t);
-          if (!Number.isFinite(ty) || ty < offset.top - 4 || ty > baseY + 1) return null;
+          if (!Number.isFinite(ty) || ty < offset.top - 4 || ty > offset.top + offset.height + 1) return null;
           return (
             <line
               key={`grid-h-${t}`}
@@ -204,7 +210,7 @@ const StackedArea3DLayer = ({
           x1={offset.left}
           y1={baseY}
           x2={gridRightX}
-          y2={baseY}
+          y2={offset.top + offset.height}
           stroke={CHART_THEME.axis}
           strokeWidth={1.5}
         />
@@ -266,6 +272,16 @@ const StackedArea3DLayer = ({
             );
           })()}
 
+          {/* Mirror the exposed bevel underneath negative areas. */}
+          {activeLayers.filter(layer => layer.negative).map(layer => {
+            const front = layer.bottomPts;
+            const back = front.map(point => ({ x: point.x + dx, y: point.y + Math.min(dy, 4) }));
+            return <path key={"negative-bevel-" + layer.key}
+              d={buildMonotoneBandPath(front, back)} fill={"url(#" + ids.side[layer.keyIdx] + ")"}
+              stroke={getSectorPalette(layer.key).side} strokeWidth={0.5}
+              opacity={hoveredKey && hoveredKey !== layer.key ? 0.28 : 1}
+              onMouseEnter={() => onHover(layer.key)} onMouseLeave={onLeave} />;
+          })}
           {/* 2. Right-side 3D extrusion faces for every visible sector layer */}
           {activeLayers.map((layer) => {
             const pal = getSectorPalette(layer.key);
@@ -275,10 +291,11 @@ const StackedArea3DLayer = ({
             const isHovered = hoveredKey === layer.key;
             const isOtherHovered = hoveredKey !== null && !isHovered;
 
+            const sideDy = layer.negative ? Math.min(dy, 4) : -dy;
             const sidePath = [
               `M ${topLast.x.toFixed(2)} ${topLast.y.toFixed(2)}`,
-              `L ${(topLast.x + dx).toFixed(2)} ${(topLast.y - dy).toFixed(2)}`,
-              `L ${(botLast.x + dx).toFixed(2)} ${(botLast.y - dy).toFixed(2)}`,
+              `L ${(topLast.x + dx).toFixed(2)} ${(topLast.y + sideDy).toFixed(2)}`,
+              `L ${(botLast.x + dx).toFixed(2)} ${(botLast.y + sideDy).toFixed(2)}`,
               `L ${botLast.x.toFixed(2)} ${botLast.y.toFixed(2)}`,
               "Z"
             ].join(" ");
@@ -308,8 +325,8 @@ const StackedArea3DLayer = ({
             const pal = getSectorPalette(layer.key);
             const isHovered = hoveredKey === layer.key;
             const isOtherHovered = hoveredKey !== null && !isHovered;
-            const bandPath = glossy ? roundedBand(layer.topPts, layer.bottomPts) : buildMonotoneBandPath(layer.topPts, layer.bottomPts);
-            const topCurvePath = buildMonotoneLinePath(layer.topPts);
+            const bandPath = glossy && !layer.negative ? roundedBand(layer.topPts, layer.bottomPts) : buildMonotoneBandPath(layer.topPts, layer.bottomPts);
+            const topCurvePath = buildMonotoneLinePath(layer.negative ? layer.bottomPts : layer.topPts);
             const topLast = layer.topPts[lastIdx];
             const botLast = layer.bottomPts[lastIdx];
             const isTop = idx === activeLayers.length - 1;
@@ -385,13 +402,17 @@ const StackedArea3DLayer = ({
             );
           })}
 
+          {signed && <g pointerEvents="none">
+            <line x1={offset.left} x2={gridRightX} y1={baseY} y2={baseY} stroke="#64748B" strokeWidth={1.4} />
+          </g>}
+
           {/* 4. Final-year anchor marker & rounded total callout pill */}
           {topLayer && finalTotal > 0 && (() => {
             const topLast = topLayer.topPts[lastIdx];
             const pal = getSectorPalette(topLayer.key);
             const pillCenterX = Math.min(
               xLast + dx * 0.25,
-              chartWidth - (isCompact ? 34 : 52)
+              chartWidth - (netTotals ? (isCompact ? 66 : 84) : (isCompact ? 34 : 52))
             );
             return (
               <g style={{ pointerEvents: "none" }}>
@@ -407,7 +428,7 @@ const StackedArea3DLayer = ({
                 <ChartCalloutPill
                   x={pillCenterX}
                   y={topLast.y - dy - 10}
-                  valueText={formatNumber(Math.round(finalTotal), 0)}
+                  valueText={netTotals ? `Net ${formatNumber(netTotals[lastIdx], 1)}` : formatNumber(Math.round(finalTotal), 0)}
                   unitText={unit}
                   filterId={ids.pillShadow}
                   compact={isCompact}
@@ -429,7 +450,9 @@ const Custom3DStackedArea = ({
   yAxisLabel = "Energy Demand (TWh)",
   sectorOrder = DEMAND_SECTOR_ORDER,
   height = 350,
-  glossy = false
+  glossy = false,
+  signed = false,
+  netTotals
 }) => {
   const reactId = useId();
   const baseId = useMemo(() => `area3d_${sanitizeId(reactId)}`, [reactId]);
@@ -466,14 +489,14 @@ const Custom3DStackedArea = ({
   const targetRows = useMemo(
     () =>
       years.map((year, i) => {
-        const row = { year };
+        const row = { year, _netTotal: netTotals?.[i] };
         orderedKeys.forEach((key) => {
           const val = Number(series?.[key]?.[i]);
-          row[key] = Number.isFinite(val) ? Math.max(0, val) : 0;
+          row[key] = Number.isFinite(val) ? (signed ? val : Math.max(0, val)) : 0;
         });
         return row;
       }),
-    [years, series, orderedKeys]
+    [years, series, orderedKeys, signed, netTotals]
   );
 
   const animatedRows = useAnimatedAreaRows(targetRows, orderedKeys, reducedMotion);
@@ -490,6 +513,9 @@ const Custom3DStackedArea = ({
   );
 
   const yUpper = useMemo(() => computeNiceUpperBound(maxTotal, 1.24), [maxTotal]);
+  const minTotal = Math.min(0, ...targetRows.map(row => visibleKeys.reduce((sum, key) => sum + Math.min(0, row[key]), 0)));
+  const yLower = signed && minTotal < 0 ? -computeNiceUpperBound(Math.abs(minTotal), 2.1) : 0;
+  const signedTicks = signed ? [yLower, 0, yUpper / 4, yUpper / 2, yUpper * 3 / 4, yUpper].filter((value, index, values) => values.indexOf(value) === index) : undefined;
   const isCompact = chartWidth < 520;
   const rightMargin = isCompact ? 42 : 58;
 
@@ -532,12 +558,13 @@ const Custom3DStackedArea = ({
           }}
         >
           <AreaChart
+            stackOffset={signed ? "sign" : "none"}
             data={targetRows}
             margin={{
               top: 52,
               right: rightMargin,
               left: isCompact ? 0 : 12,
-              bottom: 6
+              bottom: signed ? 18 : 6
             }}
           >
             <defs>
@@ -585,10 +612,11 @@ const Custom3DStackedArea = ({
               tick={{ ...AXIS_STYLE.tick, fontSize: isCompact ? 11 : 12.5 }}
               tickLine={false}
               axisLine={false}
-              dy={6}
+              dy={signed ? 12 : 6}
             />
             <YAxis
-              domain={[0, maxTotal > 0 ? yUpper : 100]}
+              domain={[yLower, maxTotal > 0 ? yUpper : 100]}
+              ticks={signedTicks}
               tick={{ ...AXIS_STYLE.yTick, fontSize: isCompact ? 10.5 : 12 }}
               tickLine={false}
               axisLine={false}
@@ -623,6 +651,8 @@ const Custom3DStackedArea = ({
                 <ChartTooltip
                   unit={unit}
                   digits={1}
+                  totalLabel={netTotals ? "Net emissions" : "Total"}
+                  totalDataKey={netTotals ? "_netTotal" : null}
                   hoveredKey={hoveredKey}
                   orderedKeys={orderedKeys}
                   colorResolver={(k) => getSectorPalette(k).front}
@@ -661,6 +691,8 @@ const Custom3DStackedArea = ({
                   onLeave={() => setHoveredKey(null)}
                   chartWidth={chartWidth}
                   glossy={glossy}
+                  signed={signed}
+                  netTotals={netTotals}
                 />
               }
             />
