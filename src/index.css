@@ -423,11 +423,6 @@ button:focus-visible {
   }
 }
 
-/* Use the actual available content width, including an open sidebar. */
-.dashboard .content_grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
-}
-
 .dashboard .card_wide {
   grid-column: 1 / -1;
 }
