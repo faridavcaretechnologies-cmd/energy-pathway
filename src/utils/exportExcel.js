@@ -81,14 +81,14 @@ export const exportToExcel = (result) => {
 
   // 5. Total Emissions 2021–2050
   const totalEmissionsRows = [
-    ["Total Emissions 2021–2050 (million tonne)"],
+    ["Total Emissions 2021–2050 (million tonne CO₂e)"],
     yearsHeader,
     ["Total Emissions", ...emissions.map((v) => Number((Number(v) || 0).toFixed(2)))]
   ];
 
   // 6. Per Capita Emissions 2021–2050
   const perCapitaEmissionsRows = [
-    ["Per Capita Emissions 2021–2050 (tonne / person)"],
+    ["Per Capita Emissions 2021–2050 (tonne CO₂e / person)"],
     yearsHeader,
     ["Per Capita Emissions", ...emissionsPerPerson.map((v) => Number((Number(v) || 0).toFixed(2)))]
   ];
